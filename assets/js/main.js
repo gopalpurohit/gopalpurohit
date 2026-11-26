@@ -2,7 +2,12 @@
  * Jyotish Margdarshan - Interactive JavaScript
  * Astrologer: Pandit Gopal Purohit (Gopal)
  * Profile and contact details are loaded from profile.json.
+ * Supports both default Hindi (lang="hi") and English (lang="en") pages.
  */
+
+function isHindiPage() {
+  return (document.documentElement.lang || '').toLowerCase().startsWith('hi');
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
@@ -88,28 +93,23 @@ function initLiveHours() {
     const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
     const ist = new Date(utc + (3600000 * 5.5)); // IST is UTC + 5:30
 
-    const day = ist.getDay(); // 0 is Sunday, 1 is Monday ... 6 is Saturday
     const hours = ist.getHours();
     const minutes = ist.getMinutes();
     const currentMins = hours * 60 + minutes;
 
-    // Monday (1) to Friday (5): 9:00 AM (540 mins) to 7:00 PM (1140 mins)
-    const isWeekday = day >= 1 && day <= 5;
-    const isSaturday = day === 6;
+    // Monday to Sunday (All 7 Days): 9:00 AM (540 mins) to 7:00 PM (1140 mins) IST
     const isOpenHours = currentMins >= 540 && currentMins < 1140;
+    const hindi = isHindiPage();
 
     let isOpen = false;
     let label = '';
 
-    if (isWeekday && isOpenHours) {
+    if (isOpenHours) {
       isOpen = true;
-      label = '🟢 Open Now • Available';
-    } else if (isSaturday && currentMins >= 600 && currentMins < 960) {
-      isOpen = true;
-      label = '🟢 Open (Special Appointment)';
+      label = hindi ? '🟢 अभी खुला है • उपलब्ध' : '🟢 Open Now • Available';
     } else {
       isOpen = false;
-      label = '🟠 Closed Now • Opens 9:00 AM';
+      label = hindi ? '🟠 अभी बंद है • सुबह 9:00 AM खुलता है' : '🟠 Closed Now • Opens 9:00 AM';
     }
 
     statusPills.forEach(pill => {
@@ -138,10 +138,12 @@ const rashiData = {
     element: "Fire (अग्नि)",
     gemstone: "Red Coral (मूंगा)",
     luckyNum: "9, 1",
-    luckyColor: "Crimson Red & Coral",
     advice: "Today brings dynamic energy and leadership confidence. Avoid hasty financial decisions in business dealings. Chanting Hanuman Chalisa brings auspicious blessings.",
+    adviceHi: "आज ऊर्जा, आत्मविश्वास और नेतृत्व क्षमता में वृद्धि होगी। व्यापार या धन संबंधी किसी भी निर्णय में जल्दबाजी से बचें। हनुमान चालीसा का पाठ करना अत्यंत शुभ फलदायी रहेगा।",
     dos: "Focus on planned goals, chant Gayatri Mantra, start new initiatives with clarity.",
-    donts: "Avoid impatience, anger during arguments, and unnecessary confrontation."
+    dosHi: "नियोजित लक्ष्यों पर ध्यान केंद्रित करें, गायत्री मंत्र का जप करें और स्पष्ट सोच के साथ नए कार्य आरंभ करें।",
+    donts: "Avoid impatience, anger during arguments, and unnecessary confrontation.",
+    dontsHi: "अधीरता, वाद-विवाद में क्रोध और अनावश्यक टकराव से बचें।"
   },
   vrishabh: {
     nameEn: "Vrishabh (Taurus)",
@@ -151,10 +153,12 @@ const rashiData = {
     element: "Earth (पृथ्वी)",
     gemstone: "Diamond / White Opal",
     luckyNum: "6, 2",
-    luckyColor: "White, Cream & Silver",
     advice: "Harmonious planetary alignment for family peace, art, and investments. Good day for real estate and business negotiations. Offer white flowers to Goddess Lakshmi.",
+    adviceHi: "पारिवारिक सुख-शांति, कला और निवेश के लिए ग्रह स्थिति अनुकूल है। संपत्ति या व्यापार से जुड़ी बातचीत सफल रह सकती है। माता लक्ष्मी को सफेद पुष्प अर्पित करें।",
     dos: "Cultivate artistic pursuits, maintain stability in partnerships, respect elders.",
-    donts: "Avoid excessive stubbornness and delaying critical financial paperwork."
+    dosHi: "रचनात्मक कार्यों को बढ़ावा दें, साझेदारी में संतुलन रखें और बड़ों का आशीर्वाद लें।",
+    donts: "Avoid excessive stubbornness and delaying critical financial paperwork.",
+    dontsHi: "अत्यधिक हठ और महत्वपूर्ण आर्थिक दस्तावेजों में टालमटोल से बचें।"
   },
   mithun: {
     nameEn: "Mithun (Gemini)",
@@ -164,10 +168,12 @@ const rashiData = {
     element: "Air (वायु)",
     gemstone: "Emerald (पन्ना)",
     luckyNum: "5, 3",
-    luckyColor: "Emerald Green & Light Yellow",
     advice: "Sharp intellect and fruitful communications. Ideal day for writing, trade, and learning. Excellent opportunities for intellectual discussions.",
+    adviceHi: "तीव्र बुद्धि और प्रभावशाली संवाद से लाभ मिलेगा। लेखन, व्यापार और अध्ययन के लिए आज का दिन उत्तम है। महत्वपूर्ण चर्चाओं में सकारात्मक परिणाम मिलेंगे।",
     dos: "Communicate clearly, feed green grass to cows, organize pending accounts.",
-    donts: "Avoid multitasking too many unverified tasks or speaking hastily."
+    dosHi: "स्पष्ट संवाद रखें, गौमाता को हरा चारा खिलाएं और लंबित खातों को व्यवस्थित करें।",
+    donts: "Avoid multitasking too many unverified tasks or speaking hastily.",
+    dontsHi: "एक साथ कई अपूर्ण कार्य हाथ में लेने या बिना सोचे बोलने से बचें।"
   },
   kark: {
     nameEn: "Kark (Cancer)",
@@ -177,10 +183,12 @@ const rashiData = {
     element: "Water (जल)",
     gemstone: "Pearl (मोती)",
     luckyNum: "2, 7",
-    luckyColor: "Pearl White & Silver",
     advice: "Intuition runs deep today. Focus on domestic harmony and health wellbeing. Offer water to Lord Shiva (Jalabhishek) for mental peace and prosperity.",
+    adviceHi: "आज आपकी अंतर्दृष्टि प्रबल रहेगी। पारिवारिक सामंजस्य और स्वास्थ्य पर ध्यान दें। मानसिक शांति और समृद्धि के लिए भगवान शिव का जलाभिषेक करें।",
     dos: "Spend quality time with mother/family, trust inner instincts, practice meditation.",
-    donts: "Avoid overthinking emotional matters and hasty spending on comforts."
+    dosHi: "माता एवं परिवार के साथ समय बिताएं, सकारात्मक अंतर्मन पर भरोसा रखें और ध्यान करें।",
+    donts: "Avoid overthinking emotional matters and hasty spending on comforts.",
+    dontsHi: "भावनात्मक विषयों पर अधिक चिंता और अनावश्यक खर्च से बचें।"
   },
   singh: {
     nameEn: "Singh (Leo)",
@@ -190,10 +198,12 @@ const rashiData = {
     element: "Fire (अग्नि)",
     gemstone: "Ruby (माणिक्य)",
     luckyNum: "1, 4",
-    luckyColor: "Golden Yellow, Saffron & Gold",
     advice: "Natural radiance and prestige rise. Government and administrative tasks see positive progress. Offer Arghya (water) to Lord Surya in the morning.",
+    adviceHi: "मान-सम्मान और आत्मबल में वृद्धि होगी। सरकारी एवं प्रशासनिक कार्यों में शुभ प्रगति के योग हैं। प्रातः भगवान सूर्य को अर्घ्य अवश्य दें।",
     dos: "Lead with compassion, support colleagues, honor father and mentors.",
-    donts: "Keep ego in check, avoid arrogance in team discussions."
+    dosHi: "संयम और सहयोग के साथ नेतृत्व करें, पिता व गुरुजनों का सम्मान करें।",
+    donts: "Keep ego in check, avoid arrogance in team discussions.",
+    dontsHi: "अहंकार पर नियंत्रण रखें और चर्चा में कटु शब्दों से बचें।"
   },
   kanya: {
     nameEn: "Kanya (Virgo)",
@@ -203,10 +213,12 @@ const rashiData = {
     element: "Earth (पृथ्वी)",
     gemstone: "Emerald (पन्ना)",
     luckyNum: "5, 8",
-    luckyColor: "Green & Navy Blue",
     advice: "Analytical precision and attention to detail bring professional commendations. Health requires balanced diet and adequate rest.",
+    adviceHi: "आपकी सूक्ष्म विश्लेषण क्षमता और कार्यकुशलता की सराहना होगी। स्वास्थ्य के लिए संतुलित आहार और पर्याप्त विश्राम का ध्यान रखें।",
     dos: "Solve complex tasks methodically, chant Vishnu Sahasranama, save systematically.",
-    donts: "Avoid over-criticizing loved ones and worrying over uncontrollable factors."
+    dosHi: "जटिल कार्यों को क्रमबद्ध ढंग से पूरा करें, विष्णु सहस्रनाम का पाठ करें और बचत पर ध्यान दें।",
+    donts: "Avoid over-criticizing loved ones and worrying over uncontrollable factors.",
+    dontsHi: "प्रियजनों की अनावश्यक आलोचना और व्यर्थ की चिंता से बचें।"
   },
   tula: {
     nameEn: "Tula (Libra)",
@@ -216,10 +228,12 @@ const rashiData = {
     element: "Air (वायु)",
     gemstone: "Opal / Diamond",
     luckyNum: "6, 9",
-    luckyColor: "Sky Blue & Pastel Pink",
     advice: "Balance, justice, and diplomatic partnerships bring lucrative results. Ideal time for relationship consultations and resolving disputes gracefully.",
+    adviceHi: "संतुलन, न्याय और मधुर साझेदारी से लाभकारी परिणाम मिलेंगे। संबंधों में सामंजस्य और पुराने मतभेद सुलझाने के लिए उत्तम समय है।",
     dos: "Maintain fair negotiations, create beautiful living spaces, seek mutual respect.",
-    donts: "Avoid indecisiveness and letting others take advantage of your gentle nature."
+    dosHi: "निष्पक्ष व्यवहार रखें, घर-कार्यालय को स्वच्छ व सुंदर बनाएं और पारस्परिक सम्मान बढ़ाएं।",
+    donts: "Avoid indecisiveness and letting others take advantage of your gentle nature.",
+    dontsHi: "अनिर्णय की स्थिति से बचें और अपनी सरलता का अनुचित लाभ न उठाने दें।"
   },
   vrishchik: {
     nameEn: "Vrishchik (Scorpio)",
@@ -229,10 +243,12 @@ const rashiData = {
     element: "Water (जल)",
     gemstone: "Red Coral (मूंगा)",
     luckyNum: "9, 3",
-    luckyColor: "Dark Red & Maroon",
     advice: "Profound transformative energy. Secrets and hidden insights unlock new growth pathways. Courage helps overcome competitors smoothly.",
+    adviceHi: "आज गहन सकारात्मक परिवर्तन की ऊर्जा रहेगी। धैर्य और साहस से प्रतिस्पर्धियों पर विजय तथा उन्नति के नए मार्ग खुलेंगे।",
     dos: "Focus determination on deep research, practice pranayama, protect confidences.",
-    donts: "Avoid harboring past grudges or suspicious thoughts."
+    dosHi: "लक्ष्य पर दृढ़ एकाग्रता रखें, प्राणायाम करें और अपनी योजनाएं गोपनीय रखें।",
+    donts: "Avoid harboring past grudges or suspicious thoughts.",
+    dontsHi: "पुरानी कड़वाहट या संदेह को मन में स्थान न दें।"
   },
   dhanu: {
     nameEn: "Dhanu (Sagittarius)",
@@ -242,10 +258,12 @@ const rashiData = {
     element: "Fire (अग्नि)",
     gemstone: "Yellow Sapphire (पुखराज)",
     luckyNum: "3, 7",
-    luckyColor: "Bright Yellow & Turmeric Gold",
     advice: "Cosmic blessings of wisdom, higher learning, and spiritual clarity. Pilgrimage or philosophical discussions bring tremendous joy.",
+    adviceHi: "ज्ञान, उच्च शिक्षा और आध्यात्मिक स्पष्टता के लिए गुरु ग्रह की विशेष कृपा रहेगी। सत्संग, अध्ययन या तीर्थ चिंतन से मन प्रसन्न रहेगा।",
     dos: "Seek blessings of Guru/teachers, study sacred texts, donate yellow fruits.",
-    donts: "Avoid over-promising beyond capacity or reckless speculative risks."
+    dosHi: "गुरुजनों का आशीर्वाद लें, सद्ग्रंथों का स्वाध्याय करें और पीले फलों का दान करें।",
+    donts: "Avoid over-promising beyond capacity or reckless speculative risks.",
+    dontsHi: "क्षमता से अधिक वादे करने और जोखिम भरे सट्टे-निवेश से बचें।"
   },
   makar: {
     nameEn: "Makar (Capricorn)",
@@ -255,10 +273,12 @@ const rashiData = {
     element: "Earth (पृथ्वी)",
     gemstone: "Blue Sapphire (नीलम)",
     luckyNum: "8, 4",
-    luckyColor: "Navy Blue & Charcoal Gray",
     advice: "Diligent hard work bears lasting fruit. Perseverance in professional career brings high respect. Light a sesame oil lamp near Peepal tree on Saturdays.",
+    adviceHi: "परिश्रम और अनुशासन से स्थायी सफलता प्राप्त होगी। कार्यक्षेत्र में धैर्यपूर्ण प्रयास से सम्मान बढ़ेगा। शनिवार को पीपल के समीप तिल के तेल का दीपक जलाना शुभ रहेगा।",
     dos: "Remain patient, support underprivileged individuals, stick to long-term discipline.",
-    donts: "Avoid pessimism, cynicism, or neglecting personal rest."
+    dosHi: "धैर्य बनाए रखें, जरूरतमंदों की सहायता करें और दीर्घकालिक नियमों का पालन करें।",
+    donts: "Avoid pessimism, cynicism, or neglecting personal rest.",
+    dontsHi: "निराशावादी सोच से दूर रहें और स्वास्थ्य व विश्राम की अनदेखी न करें।"
   },
   kumbh: {
     nameEn: "Kumbh (Aquarius)",
@@ -268,10 +288,12 @@ const rashiData = {
     element: "Air (वायु)",
     gemstone: "Amethyst / Blue Sapphire",
     luckyNum: "8, 7",
-    luckyColor: "Electric Blue & Violet",
     advice: "Innovative ideas and social philanthropy bring fulfilment. Great day for community connections and technology solutions.",
+    adviceHi: "नवीन विचार और सामाजिक सहयोग से आत्मसंतोष प्राप्त होगा। जनसंपर्क, तकनीकी कार्य और जनसेवा के लिए दिन अनुकूल है।",
     dos: "Embrace creative thinking, meditate for spiritual grounding, help community.",
-    donts: "Avoid emotional detachment and unpredictable decisions."
+    dosHi: "सृजनात्मक सोच अपनाएं, मानसिक शांति के लिए ध्यान करें और समाज कल्याण में सहयोग दें।",
+    donts: "Avoid emotional detachment and unpredictable decisions.",
+    dontsHi: "अपनों से भावनात्मक दूरी और आकस्मिक अनिश्चित निर्णयों से बचें।"
   },
   meen: {
     nameEn: "Meen (Pisces)",
@@ -281,10 +303,12 @@ const rashiData = {
     element: "Water (जल)",
     gemstone: "Yellow Sapphire (पुखराज)",
     luckyNum: "3, 2",
-    luckyColor: "Sea Green, Saffron & Gold",
     advice: "Spiritual intuition and empathy peak. Creative imagination shines. Meditative practices and holy charity bestow divine grace.",
+    adviceHi: "आध्यात्मिक अंतर्ज्ञान और करुणाभाव प्रबल रहेगा। रचनात्मक कार्यों में सफलता मिलेगी। ध्यान, मंत्र श्रवण और दान-पुण्य से ईश्वरीय कृपा प्राप्त होगी।",
     dos: "Engage in charitable acts, listen to devotional mantras, protect peaceful energy.",
-    donts: "Avoid escapism and signing contracts without thorough review."
+    dosHi: "दान-पुण्य करें, भक्ति-मंत्रों का श्रवण करें और शांत वातावरण बनाए रखें।",
+    donts: "Avoid escapism and signing contracts without thorough review.",
+    dontsHi: "जिम्मेदारियों से पलायन न करें और बिना पढ़े किसी अनुबंध पर हस्ताक्षर न करें।"
   }
 };
 
@@ -296,6 +320,7 @@ function initRashiExplorer() {
   function renderRashi(key) {
     const data = rashiData[key];
     if (!data) return;
+    const hindi = isHindiPage();
 
     card.querySelector('.rashi-big-icon').textContent = data.symbol;
     card.querySelector('.rashi-name-en').textContent = data.nameEn;
@@ -304,9 +329,9 @@ function initRashiExplorer() {
     card.querySelector('.rashi-val-element').textContent = data.element;
     card.querySelector('.rashi-val-gem').textContent = data.gemstone;
     card.querySelector('.rashi-val-num').textContent = data.luckyNum;
-    card.querySelector('.rashi-guidance-text').textContent = data.advice;
-    card.querySelector('.rashi-tip-dos').textContent = data.dos;
-    card.querySelector('.rashi-tip-donts').textContent = data.donts;
+    card.querySelector('.rashi-guidance-text').textContent = hindi ? data.adviceHi : data.advice;
+    card.querySelector('.rashi-tip-dos').textContent = hindi ? data.dosHi : data.dos;
+    card.querySelector('.rashi-tip-donts').textContent = hindi ? data.dontsHi : data.donts;
 
     rashiBtns.forEach(b => {
       b.classList.toggle('active', b.dataset.rashi === key);
@@ -339,15 +364,51 @@ function initNumerologyCalculator() {
   }
 
   const numerologyDescriptions = {
-    1: { planet: "Surya (Sun)", trait: "Natural leader, independent, ambitious, and pioneer." },
-    2: { planet: "Chandra (Moon)", trait: "Intuitive, gentle, diplomatic, artistic, and peaceful." },
-    3: { planet: "Guru (Jupiter)", trait: "Wise, expressive, creative, optimistic, and spiritual teacher." },
-    4: { planet: "Rahu", trait: "Organized, disciplined, unconventional, persistent, and grounded." },
-    5: { planet: "Budha (Mercury)", trait: "Dynamic, communicative, adaptable, quick-witted, and adventurous." },
-    6: { planet: "Shukra (Venus)", trait: "Loving, harmonious, artistic, responsible, and compassionate." },
-    7: { planet: "Ketu", trait: "Deep thinker, mystical, philosophical, analytical, and seeker of truth." },
-    8: { planet: "Shani (Saturn)", trait: "Resilient, authoritative, karmic master, enduring, and pragmatic." },
-    9: { planet: "Mangal (Mars)", trait: "Courageous, humanitarian, energetic, passionate, and visionary." }
+    1: {
+      planet: "Surya (Sun)",
+      trait: "Natural leader, independent, ambitious, and pioneer.",
+      traitHi: "जन्मजात नेतृत्व क्षमता, आत्मनिर्भर, महत्वाकांक्षी और अग्रणी व्यक्तित्व।"
+    },
+    2: {
+      planet: "Chandra (Moon)",
+      trait: "Intuitive, gentle, diplomatic, artistic, and peaceful.",
+      traitHi: "सौम्य, कल्पनाशील, कलात्मक, संवेदनशील और शांतिप्रिय स्वभाव।"
+    },
+    3: {
+      planet: "Guru (Jupiter)",
+      trait: "Wise, expressive, creative, optimistic, and spiritual teacher.",
+      traitHi: "ज्ञानी, रचनात्मक, आशावादी, वाक्पटु और आध्यात्मिक मार्गदर्शक गुण।"
+    },
+    4: {
+      planet: "Rahu",
+      trait: "Organized, disciplined, unconventional, persistent, and grounded.",
+      traitHi: "व्यवस्थित, अनुशासित, अनूठी सोच, परिश्रमी और व्यावहारिक दृष्टिकोण।"
+    },
+    5: {
+      planet: "Budha (Mercury)",
+      trait: "Dynamic, communicative, adaptable, quick-witted, and adventurous.",
+      traitHi: "बुद्धिमान, कुशल वक्ता, मिलनसार, त्वरित निर्णय क्षमता और व्यापारिक कौशल।"
+    },
+    6: {
+      planet: "Shukra (Venus)",
+      trait: "Loving, harmonious, artistic, responsible, and compassionate.",
+      traitHi: "स्नेही, कलाप्रिय, सामंजस्यपूर्ण, जिम्मेदार और आकर्षक व्यक्तित्व।"
+    },
+    7: {
+      planet: "Ketu",
+      trait: "Deep thinker, mystical, philosophical, analytical, and seeker of truth.",
+      traitHi: "गहन चिंतक, आध्यात्मिक, शोधपरक, विश्लेषणात्मक और सत्य का अन्वेषक।"
+    },
+    8: {
+      planet: "Shani (Saturn)",
+      trait: "Resilient, authoritative, karmic master, enduring, and pragmatic.",
+      traitHi: "धैर्यशील, कर्मठ, न्यायप्रिय, अनुशासित और दीर्घकालिक सफलता का प्रतीक।"
+    },
+    9: {
+      planet: "Mangal (Mars)",
+      trait: "Courageous, humanitarian, energetic, passionate, and visionary.",
+      traitHi: "साहसी, ऊर्जावान, परोपकारी, दूरदर्शी और दृढ़ संकल्प वाला व्यक्तित्व।"
+    }
   };
 
   calcForm.addEventListener('submit', (e) => {
@@ -359,9 +420,6 @@ function initNumerologyCalculator() {
     if (parts.length !== 3) return;
 
     const day = parseInt(parts[2], 10);
-    const month = parseInt(parts[1], 10);
-    const year = parseInt(parts[0], 10);
-
     const mulank = reduceToSingleDigit(day);
 
     const totalDigits = (parts[0] + parts[1] + parts[2]).split('').reduce((acc, d) => acc + parseInt(d, 10), 0);
@@ -369,11 +427,14 @@ function initNumerologyCalculator() {
 
     const mulankInfo = numerologyDescriptions[mulank] || numerologyDescriptions[1];
     const bhagyankInfo = numerologyDescriptions[bhagyank] || numerologyDescriptions[1];
+    const hindi = isHindiPage();
 
     document.getElementById('res-mulank-val').textContent = mulank;
     document.getElementById('res-bhagyank-val').textContent = bhagyank;
     document.getElementById('res-planet-val').textContent = `${mulankInfo.planet} & ${bhagyankInfo.planet}`;
-    document.getElementById('res-traits-val').textContent = `Mulank ${mulank}: ${mulankInfo.trait} Bhagyank ${bhagyank}: Destiny guided by ${bhagyankInfo.planet}.`;
+    document.getElementById('res-traits-val').textContent = hindi
+      ? `मूलांक ${mulank}: ${mulankInfo.traitHi} भाग्यांक ${bhagyank}: आपका भाग्य ${bhagyankInfo.planet} के प्रभाव से निर्देशित है।`
+      : `Mulank ${mulank}: ${mulankInfo.trait} Bhagyank ${bhagyank}: Destiny guided by ${bhagyankInfo.planet}.`;
 
     resultBox.classList.add('active');
   });
@@ -421,6 +482,7 @@ function initBookingForms() {
   bookingForms.forEach(form => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const hindi = isHindiPage();
 
       const name = form.querySelector('[name="name"]')?.value.trim() || 'Client';
       const phone = form.querySelector('[name="phone"]')?.value.trim() || '';
@@ -433,7 +495,9 @@ function initBookingForms() {
       // Use dynamic profile details from profile.json
       const profile = window.CURRENT_PROFILE;
       if (!profile?.contact?.phone || !profile.astrologer?.name || !profile.business?.name) {
-        alert('Profile details are not loaded yet. Please try again in a moment.');
+        alert(hindi
+          ? 'प्रोफ़ाइल विवरण अभी लोड हो रहा है। कृपया कुछ क्षण बाद पुनः प्रयास करें।'
+          : 'Profile details are not loaded yet. Please try again in a moment.');
         return;
       }
       const astroName = profile.astrologer.name;
@@ -464,7 +528,9 @@ Looking forward to your guidance and available appointment slot. Dhanyawad!`;
       window.open(waUrl, '_blank');
 
       // Feedback on form
-      alert(`Dhanyawad ${name}! Your consultation request is prepared. WhatsApp is opening to connect directly with ${astroName}.`);
+      alert(hindi
+        ? `धन्यवाद ${name}! आपका परामर्श अनुरोध तैयार हो गया है। ${astroName} जी से सीधे जुड़ने के लिए WhatsApp खुल रहा है।`
+        : `Dhanyawad ${name}! Your consultation request is prepared. WhatsApp is opening to connect directly with ${astroName}.`);
 
       if (modalOverlay && modalOverlay.classList.contains('active')) {
         modalOverlay.classList.remove('active');
@@ -509,6 +575,7 @@ function initReviewSystem() {
 
   reviewForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    const hindi = isHindiPage();
     const name = document.getElementById('rev-name').value.trim() || 'Devotee';
     const location = document.getElementById('rev-loc').value.trim() || window.CURRENT_PROFILE?.location?.city || '';
     const text = document.getElementById('rev-text').value.trim();
@@ -516,30 +583,60 @@ function initReviewSystem() {
 
     if (!text) return;
 
-    // Create review card HTML
     const initial = name.charAt(0).toUpperCase();
     const stars = '★'.repeat(parseInt(rating, 10)) + '☆'.repeat(5 - parseInt(rating, 10));
 
     const card = document.createElement('div');
     card.className = 'review-card';
-    card.innerHTML = `
-      <div class="review-card-top">
-        <div class="reviewer-profile">
-          <div class="reviewer-avatar">${initial}</div>
-          <div>
-            <div class="reviewer-name">${name}</div>
-            <div class="review-date">Just now • ${location}</div>
-          </div>
-        </div>
-        <div class="stars-row">${stars}</div>
-      </div>
-      <p class="review-body">${text}</p>
-      <div class="verified-tag">✓ Verified Client Experience</div>
-    `;
+
+    const cardTop = document.createElement('div');
+    cardTop.className = 'review-card-top';
+
+    const profileWrap = document.createElement('div');
+    profileWrap.className = 'reviewer-profile';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'reviewer-avatar';
+    avatar.textContent = initial;
+
+    const metaWrap = document.createElement('div');
+    const nameEl = document.createElement('div');
+    nameEl.className = 'reviewer-name';
+    nameEl.textContent = name;
+
+    const dateEl = document.createElement('div');
+    dateEl.className = 'review-date';
+    dateEl.textContent = hindi ? `अभी • ${location}` : `Just now • ${location}`;
+
+    metaWrap.appendChild(nameEl);
+    metaWrap.appendChild(dateEl);
+    profileWrap.appendChild(avatar);
+    profileWrap.appendChild(metaWrap);
+
+    const starsEl = document.createElement('div');
+    starsEl.className = 'stars-row';
+    starsEl.textContent = stars;
+
+    cardTop.appendChild(profileWrap);
+    cardTop.appendChild(starsEl);
+
+    const bodyEl = document.createElement('p');
+    bodyEl.className = 'review-body';
+    bodyEl.textContent = text;
+
+    const verifiedEl = document.createElement('div');
+    verifiedEl.className = 'verified-tag';
+    verifiedEl.textContent = hindi ? '✓ सत्यापित अनुभव' : '✓ Verified Client Experience';
+
+    card.appendChild(cardTop);
+    card.appendChild(bodyEl);
+    card.appendChild(verifiedEl);
 
     reviewsContainer.prepend(card);
 
-    alert('Thank you for sharing your experience! Your review has been added.');
+    alert(hindi
+      ? 'अपना अनुभव साझा करने के लिए धन्यवाद! आपका रिव्यू जोड़ दिया गया है।'
+      : 'Thank you for sharing your experience! Your review has been added.');
     reviewModal.classList.remove('active');
     document.body.style.overflow = '';
     reviewForm.reset();

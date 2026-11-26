@@ -76,7 +76,12 @@
       });
     }
 
-    // 5. Update Google Maps links
+    // 5. Update Instagram & Google Maps links
+    if (data.contact.instagram) {
+      document.querySelectorAll('a[data-profile-link="instagram"]').forEach(a => {
+        a.setAttribute('href', data.contact.instagram);
+      });
+    }
     document.querySelectorAll('[data-profile-maps]').forEach(a => {
       a.setAttribute('href', getNestedValue(data, 'location.mapsUrl'));
     });
@@ -88,7 +93,13 @@
     });
     document.querySelectorAll('[data-profile-content]').forEach(el => {
       const content = getNestedValue(data, el.getAttribute('data-profile-content'));
-      if (content !== undefined) el.setAttribute('content', content);
+      if (content !== undefined) {
+        const baseUrl = (data.website || window.location.origin || '').replace(/\/+$/, '');
+        const resolved = /^https?:\/\//i.test(content)
+          ? content
+          : (baseUrl ? `${baseUrl}/${content.replace(/^\/+/, '')}` : content);
+        el.setAttribute('content', resolved);
+      }
     });
 
     // 7. Update Schema.org JSON-LD structured data in <head>
@@ -96,22 +107,39 @@
     if (schemaScript) {
       try {
         const schema = JSON.parse(schemaScript.textContent);
-        if (schema['@type'] === 'LocalBusiness') {
-          if (data.business?.name) schema.name = data.business.name;
-          if (data.contact?.phone) schema.telephone = data.contact.phone;
-          if (data.contact?.email) schema.email = data.contact.email;
-          if (data.images?.hero) schema.image = data.images.hero;
-          if (data.location) {
-            schema.address = schema.address || {};
-            if (data.location.street) schema.address.streetAddress = data.location.street;
-            if (data.location.city) schema.address.addressLocality = data.location.city;
-            if (data.location.state) schema.address.addressRegion = data.location.state;
-            if (data.location.postalCode) schema.address.postalCode = data.location.postalCode;
+        const nodes = Array.isArray(schema['@graph']) ? schema['@graph'] : [schema];
+        const baseUrl = (data.website || window.location.origin || '').replace(/\/+$/, '');
+
+        nodes.forEach(node => {
+          if (!node || !node['@type']) return;
+          const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+
+          if (types.includes('LocalBusiness') || types.includes('ProfessionalService')) {
+            if (data.business?.name) node.name = data.business.name;
+            if (data.contact?.phone) node.telephone = data.contact.phone;
+            if (data.contact?.email) node.email = data.contact.email;
+            if (data.images?.hero && typeof node.image === 'string') {
+              node.image = baseUrl ? `${baseUrl}/${data.images.hero.replace(/^\/+/, '')}` : data.images.hero;
+            }
+            if (data.location) {
+              node.address = node.address || {};
+              if (data.location.street) node.address.streetAddress = data.location.street;
+              if (data.location.city) node.address.addressLocality = data.location.city;
+              if (data.location.state) node.address.addressRegion = data.location.state;
+              if (data.location.postalCode) node.address.postalCode = data.location.postalCode;
+            }
           }
-          schemaScript.textContent = JSON.stringify(schema, null, 2);
-        }
+
+          if (types.includes('Person') && data.astrologer) {
+            if (data.astrologer.name) node.name = data.astrologer.name;
+            if (data.contact?.phone) node.telephone = data.contact.phone;
+            if (data.contact?.email) node.email = data.contact.email;
+          }
+        });
+
+        schemaScript.textContent = JSON.stringify(schema, null, 2);
       } catch (err) {
-        console.error('Unable to update LocalBusiness structured data.', err);
+        console.error('Unable to update Schema.org structured data.', err);
       }
     }
 

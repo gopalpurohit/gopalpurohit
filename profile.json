@@ -1,21 +1,40 @@
 {
+  "website": "https://jyotishgopal.com",
   "astrologer": {
     "name": "Pandit Gopal Purohit",
     "shortName": "Gopal",
-    "title": "Senior Jyotish Margdarshak • Hingoli",
+    "aliases": [
+      "Gopal Purohit",
+      "Pandit Gopal Purohit",
+      "Jyotish Gopal",
+      "Gopal Jyotish",
+      "Purohit Jyotish",
+      "Pt. Gopal Purohit",
+      "Gopal",
+      "Purohit",
+      "पंडित गोपाल पुरोहित",
+      "गोपाल पुरोहित",
+      "ज्योतिष गोपाल"
+    ],
+    "title": "Senior Jyotish Margdarshak • Hingoli, Maharashtra",
     "experienceYears": "22+",
     "horoscopesAnalyzed": "2,500+",
-    "rating": "5.0"
+    "rating": "5.0",
+    "languages": ["Hindi", "Marathi", "English", "Sanskrit"],
+    "methodology": "Classical Parashari Vedic Astrology (Parashara Hora Shastra), Ashtakoot Kundli Milan, and Sattvic Vedic Upay"
   },
   "business": {
     "name": "Jyotish Margdarshan",
     "subtitleHindi": "ज्योतिष मार्गदर्शन • हिंगोली, महाराष्ट्र",
-    "sanskritMotto": "|| मङ्गलम् भगवान विष्णुः, मङ्गलम् गरुडध्वजः। मङ्गलम् पुण्डरी काक्षः, मङ्गलाय तनो हरिः॥ ||",
-    "tagline": "Unlock Your Destiny with Sacred Vedic Wisdom"
+    "sanskritMotto": "|| मङ्गलम् भगवान विष्णुः, मङ्गलम् गरुडध्वजः।\nमङ्गलम् पुण्डरी काक्षः, मङ्गलाय तनो हरिः॥ ||",
+    "tagline": "Authentic Parashari Vedic Astrology & Kundli Guidance in Hingoli, Maharashtra"
   },
   "contact": {
     "phone": "+91 95958 95950",
-    "email": "gopalpurohit3187@gmail.com"
+    "whatsapp": "https://wa.me/919595895950",
+    "email": "gopalpurohit3187@gmail.com",
+    "instagram": "https://www.instagram.com/jyotish_gopal_purohit/",
+    "instagramHandle": "@jyotish_gopal_purohit"
   },
   "location": {
     "street": "Hemraj Galli",
@@ -23,14 +42,45 @@
     "district": "Hingoli",
     "state": "Maharashtra",
     "postalCode": "431513",
-    "country": "India"
+    "country": "India",
+    "latitude": 19.7173703,
+    "longitude": 77.1493722
   },
+  "serviceAreas": [
+    "Hingoli",
+    "Basmath",
+    "Kalamnuri",
+    "Sengaon",
+    "Aundha Nagnath",
+    "Nanded",
+    "Parbhani",
+    "Washim",
+    "Latur",
+    "Chhatrapati Sambhajinagar",
+    "Pune",
+    "Mumbai",
+    "Maharashtra",
+    "India (Online & Telephonic)"
+  ],
+  "services": [
+    "Janam Kundli Analysis",
+    "Kundli Milan & Marriage Matchmaking",
+    "Navchandi & Shatchandi Paath",
+    "Rudraabhishek & Mahamrutunjay Jaap",
+    "Vastu Shanti, Grah Pravesh & Navgrah Shanti",
+    "Gemstone & Yantra Advice"
+  ],
   "images": {
-    "hero": "assets/images/hero_original.jpg"
+    "hero": "assets/images/pandit-gopal-purohit-jyotish-gopal-hingoli.jpg",
+    "portrait": "assets/images/gopal-purohit-best-jyotish-hingoli-maharashtra.jpg",
+    "consultation": "assets/images/jyotish-gopal-purohit-vedic-astrologer-maharashtra.jpg",
+    "celestial": "assets/images/jyotish-margdarshan-navagraha-vedic-astrology-hingoli.jpg",
+    "logo": "assets/images/gopal-purohit-jyotish-margdarshan-logo.jpg"
   },
   "hours": {
     "mondayFriday": "09:00 AM – 07:00 PM",
     "saturday": "09:00 AM – 07:00 PM",
-    "sunday": "09:00 AM – 07:00 PM"
+    "sunday": "09:00 AM – 07:00 PM",
+    "daily": "09:00 AM – 07:00 PM"
   }
 }
