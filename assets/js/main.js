@@ -57,26 +57,90 @@ function initHeader() {
 }
 
 /* ==========================================================================
+   TOAST BANNER NOTIFICATION HELPER
+   ========================================================================== */
+let toastTimeoutId = null;
+
+function showToast(title, message) {
+  const banner = document.getElementById('toastBanner');
+  if (!banner) return;
+
+  const titleEl = document.getElementById('toastTitle');
+  const msgEl = document.getElementById('toastMessage');
+  if (titleEl) titleEl.textContent = title;
+  if (msgEl) msgEl.textContent = message;
+
+  banner.classList.add('visible');
+  if (toastTimeoutId) clearTimeout(toastTimeoutId);
+  toastTimeoutId = setTimeout(() => {
+    banner.classList.remove('visible');
+  }, 3800);
+}
+
+/* ==========================================================================
    2. MOBILE NAVIGATION DRAWER
    ========================================================================== */
 function initMobileNav() {
   const toggleBtn = document.querySelector('.mobile-toggle');
   const drawer = document.querySelector('.mobile-drawer');
+  const siteHeader = document.querySelector('.site-header');
   if (!toggleBtn || !drawer) return;
 
+  function syncDrawerPosition() {
+    if (window.innerWidth <= 768 && siteHeader) {
+      const headerBottom = Math.max(0, Math.round(siteHeader.getBoundingClientRect().bottom));
+      drawer.style.top = `${headerBottom}px`;
+      drawer.style.maxHeight = `calc(100dvh - ${headerBottom}px)`;
+    } else {
+      drawer.style.top = '';
+      drawer.style.maxHeight = '';
+    }
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    toggleBtn.classList.remove('is-open');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    if (toggleBtn.dataset.legacyIcon === 'true') {
+      toggleBtn.textContent = '☰';
+    }
+    document.body.style.overflow = '';
+  }
+
+  if (!toggleBtn.querySelector('svg')) {
+    toggleBtn.dataset.legacyIcon = 'true';
+  }
+
   toggleBtn.addEventListener('click', () => {
-    drawer.classList.toggle('open');
-    const isOpen = drawer.classList.contains('open');
-    toggleBtn.innerHTML = isOpen ? '✕' : '☰';
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+    syncDrawerPosition();
+    const willOpen = !drawer.classList.contains('open');
+    if (willOpen) {
+      drawer.classList.add('open');
+      toggleBtn.classList.add('is-open');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      if (toggleBtn.dataset.legacyIcon === 'true') {
+        toggleBtn.textContent = '✕';
+      }
+      document.body.style.overflow = 'hidden';
+    } else {
+      closeDrawer();
+    }
   });
 
   drawer.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      drawer.classList.remove('open');
-      toggleBtn.innerHTML = '☰';
-      document.body.style.overflow = '';
-    });
+    link.addEventListener('click', closeDrawer);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      closeDrawer();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1140 && drawer.classList.contains('open')) {
+      closeDrawer();
+    }
   });
 }
 
@@ -101,20 +165,20 @@ function initLiveHours() {
     const isOpenHours = currentMins >= 540 && currentMins < 1140;
     const hindi = isHindiPage();
 
-    let isOpen = false;
-    let label = '';
+    const fullLabel = isOpenHours
+      ? (hindi ? '🟢 अभी खुला है • उपलब्ध' : '🟢 Open Now • Available')
+      : (hindi ? '🟠 अभी बंद है • सुबह 9:00 AM खुलता है' : '🟠 Closed Now • Opens 9:00 AM');
 
-    if (isOpenHours) {
-      isOpen = true;
-      label = hindi ? '🟢 अभी खुला है • उपलब्ध' : '🟢 Open Now • Available';
-    } else {
-      isOpen = false;
-      label = hindi ? '🟠 अभी बंद है • सुबह 9:00 AM खुलता है' : '🟠 Closed Now • Opens 9:00 AM';
-    }
+    const compactLabel = isOpenHours
+      ? (hindi ? 'अभी खुला • ऑनलाइन' : 'Open Now • Online')
+      : (hindi ? 'सुबह 9:00 AM • ऑनलाइन' : 'Opens 9:00 AM • Online');
 
     statusPills.forEach(pill => {
-      pill.textContent = label;
-      if (isOpen) {
+      const targetEl = pill.querySelector('.live-status-text') || pill;
+      targetEl.textContent = pill.classList.contains('mobile-hero-hours-pill')
+        ? compactLabel
+        : fullLabel;
+      if (isOpenHours) {
         pill.classList.remove('closed');
       } else {
         pill.classList.add('closed');
@@ -135,8 +199,12 @@ const rashiData = {
     nameHi: "मेष राशि",
     symbol: "♈",
     planet: "Mangal (Mars)",
+    planetHi: "मंगल",
     element: "Fire (अग्नि)",
     gemstone: "Red Coral (मूंगा)",
+    color: "Saffron Gold",
+    colorHi: "केसरिया स्वर्ण",
+    mantra: "ॐ अं अंगारकाय नमः",
     luckyNum: "9, 1",
     advice: "Today brings dynamic energy and leadership confidence. Avoid hasty financial decisions in business dealings. Chanting Hanuman Chalisa brings auspicious blessings.",
     adviceHi: "आज ऊर्जा, आत्मविश्वास और नेतृत्व क्षमता में वृद्धि होगी। व्यापार या धन संबंधी किसी भी निर्णय में जल्दबाजी से बचें। हनुमान चालीसा का पाठ करना अत्यंत शुभ फलदायी रहेगा।",
@@ -150,8 +218,12 @@ const rashiData = {
     nameHi: "वृषभ राशि",
     symbol: "♉",
     planet: "Shukra (Venus)",
+    planetHi: "शुक्र",
     element: "Earth (पृथ्वी)",
     gemstone: "Diamond / White Opal",
+    color: "Ivory White",
+    colorHi: "शुभ्र श्वेत",
+    mantra: "ॐ शुं शुक्राय नमः",
     luckyNum: "6, 2",
     advice: "Harmonious planetary alignment for family peace, art, and investments. Good day for real estate and business negotiations. Offer white flowers to Goddess Lakshmi.",
     adviceHi: "पारिवारिक सुख-शांति, कला और निवेश के लिए ग्रह स्थिति अनुकूल है। संपत्ति या व्यापार से जुड़ी बातचीत सफल रह सकती है। माता लक्ष्मी को सफेद पुष्प अर्पित करें।",
@@ -165,8 +237,12 @@ const rashiData = {
     nameHi: "मिथुन राशि",
     symbol: "♊",
     planet: "Budha (Mercury)",
+    planetHi: "बुध",
     element: "Air (वायु)",
     gemstone: "Emerald (पन्ना)",
+    color: "Emerald Green",
+    colorHi: "पन्ना हरा",
+    mantra: "ॐ बुं बुधाय नमः",
     luckyNum: "5, 3",
     advice: "Sharp intellect and fruitful communications. Ideal day for writing, trade, and learning. Excellent opportunities for intellectual discussions.",
     adviceHi: "तीव्र बुद्धि और प्रभावशाली संवाद से लाभ मिलेगा। लेखन, व्यापार और अध्ययन के लिए आज का दिन उत्तम है। महत्वपूर्ण चर्चाओं में सकारात्मक परिणाम मिलेंगे।",
@@ -180,8 +256,12 @@ const rashiData = {
     nameHi: "कर्क राशि",
     symbol: "♋",
     planet: "Chandra (Moon)",
+    planetHi: "चंद्र",
     element: "Water (जल)",
     gemstone: "Pearl (मोती)",
+    color: "Pearl Silver",
+    colorHi: "मोती श्वेत",
+    mantra: "ॐ सोमाय नमः",
     luckyNum: "2, 7",
     advice: "Intuition runs deep today. Focus on domestic harmony and health wellbeing. Offer water to Lord Shiva (Jalabhishek) for mental peace and prosperity.",
     adviceHi: "आज आपकी अंतर्दृष्टि प्रबल रहेगी। पारिवारिक सामंजस्य और स्वास्थ्य पर ध्यान दें। मानसिक शांति और समृद्धि के लिए भगवान शिव का जलाभिषेक करें।",
@@ -195,8 +275,12 @@ const rashiData = {
     nameHi: "सिंह राशि",
     symbol: "♌",
     planet: "Surya (Sun)",
+    planetHi: "सूर्य",
     element: "Fire (अग्नि)",
     gemstone: "Ruby (माणिक्य)",
+    color: "Ruby Amber",
+    colorHi: "माणिक्य स्वर्ण",
+    mantra: "ॐ घृणि सूर्याय नमः",
     luckyNum: "1, 4",
     advice: "Natural radiance and prestige rise. Government and administrative tasks see positive progress. Offer Arghya (water) to Lord Surya in the morning.",
     adviceHi: "मान-सम्मान और आत्मबल में वृद्धि होगी। सरकारी एवं प्रशासनिक कार्यों में शुभ प्रगति के योग हैं। प्रातः भगवान सूर्य को अर्घ्य अवश्य दें।",
@@ -210,8 +294,12 @@ const rashiData = {
     nameHi: "कन्या राशि",
     symbol: "♍",
     planet: "Budha (Mercury)",
+    planetHi: "बुध",
     element: "Earth (पृथ्वी)",
     gemstone: "Emerald (पन्ना)",
+    color: "Olive Green",
+    colorHi: "हरित वर्ण",
+    mantra: "ॐ नमो भगवते वासुदेवाय",
     luckyNum: "5, 8",
     advice: "Analytical precision and attention to detail bring professional commendations. Health requires balanced diet and adequate rest.",
     adviceHi: "आपकी सूक्ष्म विश्लेषण क्षमता और कार्यकुशलता की सराहना होगी। स्वास्थ्य के लिए संतुलित आहार और पर्याप्त विश्राम का ध्यान रखें।",
@@ -225,8 +313,12 @@ const rashiData = {
     nameHi: "तुला राशि",
     symbol: "♎",
     planet: "Shukra (Venus)",
+    planetHi: "शुक्र",
     element: "Air (वायु)",
     gemstone: "Opal / Diamond",
+    color: "Cream & Gold",
+    colorHi: "क्रीम व स्वर्ण",
+    mantra: "ॐ श्रीं महालक्ष्म्यै नमः",
     luckyNum: "6, 9",
     advice: "Balance, justice, and diplomatic partnerships bring lucrative results. Ideal time for relationship consultations and resolving disputes gracefully.",
     adviceHi: "संतुलन, न्याय और मधुर साझेदारी से लाभकारी परिणाम मिलेंगे। संबंधों में सामंजस्य और पुराने मतभेद सुलझाने के लिए उत्तम समय है।",
@@ -240,8 +332,12 @@ const rashiData = {
     nameHi: "वृश्चिक राशि",
     symbol: "♏",
     planet: "Mangal (Mars) & Ketu",
+    planetHi: "मंगल",
     element: "Water (जल)",
     gemstone: "Red Coral (मूंगा)",
+    color: "Deep Coral",
+    colorHi: "गहरा मूंगा लाल",
+    mantra: "ॐ हं हनुमते नमः",
     luckyNum: "9, 3",
     advice: "Profound transformative energy. Secrets and hidden insights unlock new growth pathways. Courage helps overcome competitors smoothly.",
     adviceHi: "आज गहन सकारात्मक परिवर्तन की ऊर्जा रहेगी। धैर्य और साहस से प्रतिस्पर्धियों पर विजय तथा उन्नति के नए मार्ग खुलेंगे।",
@@ -255,8 +351,12 @@ const rashiData = {
     nameHi: "धनु राशि",
     symbol: "♐",
     planet: "Guru (Jupiter)",
+    planetHi: "बृहस्पति",
     element: "Fire (अग्नि)",
     gemstone: "Yellow Sapphire (पुखराज)",
+    color: "Turmeric Yellow",
+    colorHi: "पीतांबर पीला",
+    mantra: "ॐ बृं बृहस्पतये नमः",
     luckyNum: "3, 7",
     advice: "Cosmic blessings of wisdom, higher learning, and spiritual clarity. Pilgrimage or philosophical discussions bring tremendous joy.",
     adviceHi: "ज्ञान, उच्च शिक्षा और आध्यात्मिक स्पष्टता के लिए गुरु ग्रह की विशेष कृपा रहेगी। सत्संग, अध्ययन या तीर्थ चिंतन से मन प्रसन्न रहेगा।",
@@ -270,8 +370,12 @@ const rashiData = {
     nameHi: "मकर राशि",
     symbol: "♑",
     planet: "Shani (Saturn)",
+    planetHi: "शनि",
     element: "Earth (पृथ्वी)",
     gemstone: "Blue Sapphire (नीलम)",
+    color: "Royal Indigo",
+    colorHi: "नीला व जामुनी",
+    mantra: "ॐ शं शनैश्चराय नमः",
     luckyNum: "8, 4",
     advice: "Diligent hard work bears lasting fruit. Perseverance in professional career brings high respect. Light a sesame oil lamp near Peepal tree on Saturdays.",
     adviceHi: "परिश्रम और अनुशासन से स्थायी सफलता प्राप्त होगी। कार्यक्षेत्र में धैर्यपूर्ण प्रयास से सम्मान बढ़ेगा। शनिवार को पीपल के समीप तिल के तेल का दीपक जलाना शुभ रहेगा।",
@@ -285,8 +389,12 @@ const rashiData = {
     nameHi: "कुंभ राशि",
     symbol: "♒",
     planet: "Shani (Saturn) & Rahu",
+    planetHi: "शनि",
     element: "Air (वायु)",
     gemstone: "Amethyst / Blue Sapphire",
+    color: "Sapphire Blue",
+    colorHi: "नीलम नीला",
+    mantra: "ॐ नमः शिवाय",
     luckyNum: "8, 7",
     advice: "Innovative ideas and social philanthropy bring fulfilment. Great day for community connections and technology solutions.",
     adviceHi: "नवीन विचार और सामाजिक सहयोग से आत्मसंतोष प्राप्त होगा। जनसंपर्क, तकनीकी कार्य और जनसेवा के लिए दिन अनुकूल है।",
@@ -300,8 +408,12 @@ const rashiData = {
     nameHi: "मीन राशि",
     symbol: "♓",
     planet: "Guru (Jupiter)",
+    planetHi: "बृहस्पति",
     element: "Water (जल)",
     gemstone: "Yellow Sapphire (पुखराज)",
+    color: "Sacred Yellow",
+    colorHi: "पावन पीला",
+    mantra: "ॐ नमो नारायणाय",
     luckyNum: "3, 2",
     advice: "Spiritual intuition and empathy peak. Creative imagination shines. Meditative practices and holy charity bestow divine grace.",
     adviceHi: "आध्यात्मिक अंतर्ज्ञान और करुणाभाव प्रबल रहेगा। रचनात्मक कार्यों में सफलता मिलेगी। ध्यान, मंत्र श्रवण और दान-पुण्य से ईश्वरीय कृपा प्राप्त होगी।",
@@ -321,14 +433,27 @@ function initRashiExplorer() {
     const data = rashiData[key];
     if (!data) return;
     const hindi = isHindiPage();
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
 
     card.querySelector('.rashi-big-icon').textContent = data.symbol;
     card.querySelector('.rashi-name-en').textContent = data.nameEn;
-    card.querySelector('.rashi-name-hi').textContent = data.nameHi;
+    card.querySelector('.rashi-name-hi').textContent = isMobile
+      ? `${data.nameHi} • ${hindi ? 'स्वामी' : 'Lord'}: ${hindi ? data.planetHi : data.planet}`
+      : data.nameHi;
     card.querySelector('.rashi-val-planet').textContent = data.planet;
     card.querySelector('.rashi-val-element').textContent = data.element;
     card.querySelector('.rashi-val-gem').textContent = data.gemstone;
     card.querySelector('.rashi-val-num').textContent = data.luckyNum;
+
+    const colorEl = card.querySelector('.rashi-val-color');
+    if (colorEl) colorEl.textContent = hindi ? data.colorHi : data.color;
+
+    const mobileNumEl = card.querySelector('.rashi-val-num-mobile');
+    if (mobileNumEl) mobileNumEl.textContent = data.luckyNum;
+
+    const mantraEl = card.querySelector('.rashi-val-mantra');
+    if (mantraEl) mantraEl.textContent = data.mantra;
+
     card.querySelector('.rashi-guidance-text').textContent = hindi ? data.adviceHi : data.advice;
     card.querySelector('.rashi-tip-dos').textContent = hindi ? data.dosHi : data.dos;
     card.querySelector('.rashi-tip-donts').textContent = hindi ? data.dontsHi : data.donts;
@@ -342,6 +467,12 @@ function initRashiExplorer() {
     btn.addEventListener('click', () => {
       renderRashi(btn.dataset.rashi);
     });
+  });
+
+  // Keep desktop vs mobile subtitle label accurate on resize
+  window.addEventListener('resize', () => {
+    const activeBtn = document.querySelector('.rashi-btn.active');
+    if (activeBtn) renderRashi(activeBtn.dataset.rashi);
   });
 
   // Initial render: Mesh
@@ -447,17 +578,43 @@ function initBookingForms() {
   const bookingForms = document.querySelectorAll('.booking-form-action');
   const modalOverlay = document.getElementById('consultation-modal');
   const modalClose = document.getElementById('modal-close-btn');
+  const mobileBookingSection = document.getElementById('booking-section');
+  const mobileServiceSelect = document.getElementById('mobile-service');
 
-  // Trigger modal from any button with data-modal="consultation"
+  function setSelectService(selectEl, serviceName) {
+    if (!selectEl || !serviceName) return;
+    const hasExactOption = Array.from(selectEl.options).some(opt => opt.value === serviceName);
+    if (hasExactOption) {
+      selectEl.value = serviceName;
+    } else {
+      selectEl.value = 'Janam Kundli Analysis';
+    }
+  }
+
+  // Trigger mobile inline scroll or desktop modal from any button with data-modal="consultation"
   document.querySelectorAll('[data-modal="consultation"]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const serviceName = btn.getAttribute('data-service') || 'General Astrology Reading';
-      if (modalOverlay) {
-        const selectElem = modalOverlay.querySelector('#modal-service');
-        if (selectElem) {
-          selectElem.value = serviceName;
+      const hindi = isHindiPage();
+      const serviceName = btn.getAttribute('data-service') || 'Janam Kundli Analysis';
+      const isMobileView = window.matchMedia('(max-width: 768px)').matches && mobileBookingSection;
+
+      if (isMobileView) {
+        setSelectService(mobileServiceSelect, serviceName);
+        mobileBookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (btn.getAttribute('data-service')) {
+          showToast(
+            hindi ? 'सेवा चयनित' : 'Service Selected',
+            hindi
+              ? `${serviceName} चुना गया। नीचे जन्म विवरण भरें।`
+              : `${serviceName} selected. Complete your birth details below.`
+          );
         }
+        return;
+      }
+
+      if (modalOverlay) {
+        setSelectService(modalOverlay.querySelector('#modal-service'), serviceName);
         modalOverlay.classList.add('active');
         document.body.style.overflow = 'hidden';
       }
@@ -478,7 +635,7 @@ function initBookingForms() {
     });
   }
 
-  // Handle Form Submission for both on-page and modal forms
+  // Handle Form Submission for both mobile inline and modal forms
   bookingForms.forEach(form => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -488,49 +645,57 @@ function initBookingForms() {
       const phone = form.querySelector('[name="phone"]')?.value.trim() || '';
       const dob = form.querySelector('[name="dob"]')?.value.trim() || 'Not specified';
       const tob = form.querySelector('[name="tob"]')?.value.trim() || 'Not specified';
-      const pob = form.querySelector('[name="pob"]')?.value.trim() || '';
+      const pob = form.querySelector('[name="pob"]')?.value.trim() || 'Not specified';
+      const mode = form.querySelector('[name="consultMode"]:checked')?.value || '';
       const service = form.querySelector('[name="service"]')?.value || 'Astrology Reading';
-      const message = form.querySelector('[name="message"]')?.value.trim() || 'Seeking horoscope consultation.';
+      const message = form.querySelector('[name="message"]')?.value.trim() || '';
 
-      // Use dynamic profile details from profile.json
       const profile = window.CURRENT_PROFILE;
-      if (!profile?.contact?.phone || !profile.astrologer?.name || !profile.business?.name) {
-        alert(hindi
-          ? 'प्रोफ़ाइल विवरण अभी लोड हो रहा है। कृपया कुछ क्षण बाद पुनः प्रयास करें।'
-          : 'Profile details are not loaded yet. Please try again in a moment.');
-        return;
+      const astroName = profile?.astrologer?.name || 'Pandit Gopal Purohit';
+      const bizName = profile?.business?.name || 'Jyotish Margdarshan';
+      const waNumber = (profile?.contact?.phone || '+919595895950').replace(/\D/g, '');
+
+      const lines = [
+        '॥ जय श्री कृष्ण ॥',
+        `Namaste ${astroName} Ji,`,
+        `I would like to request an Astrology Consultation with ${bizName} (jyotishgopal.com):`,
+        '',
+        `*Client Details:*`,
+        `• *Name:* ${name}`
+      ];
+      if (phone) lines.push(`• *Contact:* ${phone}`);
+      lines.push(`• *Date of Birth:* ${dob}`);
+      lines.push(`• *Time of Birth:* ${tob}`);
+      lines.push(`• *Place of Birth:* ${pob}`);
+      lines.push(`• *Service:* ${service}`);
+      if (mode) lines.push(`• *Preferred Mode:* ${mode}`);
+      if (message) {
+        lines.push('');
+        lines.push(`*Query / Message:*`);
+        lines.push(message);
       }
-      const astroName = profile.astrologer.name;
-      const bizName = profile.business.name;
-      const waNumber = profile.contact.phone.replace(/\D/g, '');
+      lines.push('');
+      lines.push('Looking forward to your guidance and available appointment slot. Dhanyawad!');
 
-      // Construct formatted WhatsApp message
-      const text = `Namaste ${astroName} ji,
-I would like to request an Astrology Consultation with ${bizName}.
-
-*Client Details:*
-• Name: ${name}
-• Contact: ${phone}
-• Date of Birth: ${dob}
-• Time of Birth: ${tob}
-• Place of Birth: ${pob}
-• Consultation Topic: ${service}
-
-*Query / Message:*
-${message}
-
-Looking forward to your guidance and available appointment slot. Dhanyawad!`;
-
-      const encodedText = encodeURIComponent(text);
+      const encodedText = encodeURIComponent(lines.join('\n'));
       const waUrl = `https://wa.me/${waNumber}?text=${encodedText}`;
 
-      // Open WhatsApp directly
-      window.open(waUrl, '_blank');
-
-      // Feedback on form
-      alert(hindi
-        ? `धन्यवाद ${name}! आपका परामर्श अनुरोध तैयार हो गया है। ${astroName} जी से सीधे जुड़ने के लिए WhatsApp खुल रहा है।`
-        : `Dhanyawad ${name}! Your consultation request is prepared. WhatsApp is opening to connect directly with ${astroName}.`);
+      if (document.getElementById('toastBanner')) {
+        showToast(
+          hindi ? 'परामर्श अनुरोध तैयार' : 'Slot Request Prepared',
+          hindi
+            ? `${name} के ${service} हेतु WhatsApp खुल रहा है...`
+            : `Opening WhatsApp for ${name}'s ${service}...`
+        );
+        setTimeout(() => {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }, 550);
+      } else {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        alert(hindi
+          ? `धन्यवाद ${name}! आपका परामर्श अनुरोध तैयार हो गया है। ${astroName} जी से सीधे जुड़ने के लिए WhatsApp खुल रहा है।`
+          : `Dhanyawad ${name}! Your consultation request is prepared. WhatsApp is opening to connect directly with ${astroName}.`);
+      }
 
       if (modalOverlay && modalOverlay.classList.contains('active')) {
         modalOverlay.classList.remove('active');
@@ -634,9 +799,18 @@ function initReviewSystem() {
 
     reviewsContainer.prepend(card);
 
-    alert(hindi
-      ? 'अपना अनुभव साझा करने के लिए धन्यवाद! आपका रिव्यू जोड़ दिया गया है।'
-      : 'Thank you for sharing your experience! Your review has been added.');
+    if (document.getElementById('toastBanner')) {
+      showToast(
+        hindi ? 'रिव्यू जोड़ा गया' : 'Review Added',
+        hindi
+          ? 'अपना अनुभव साझा करने के लिए धन्यवाद!'
+          : 'Thank you for sharing your experience!'
+      );
+    } else {
+      alert(hindi
+        ? 'अपना अनुभव साझा करने के लिए धन्यवाद! आपका रिव्यू जोड़ दिया गया है।'
+        : 'Thank you for sharing your experience! Your review has been added.');
+    }
     reviewModal.classList.remove('active');
     document.body.style.overflow = '';
     reviewForm.reset();

@@ -55,7 +55,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Favicon & Apple Touch Icon -->
   <link rel="icon" type="image/jpeg" href="assets/images/gopal-purohit-jyotish-margdarshan-logo.jpg">
@@ -459,7 +459,20 @@
   }
   </script>
 </head>
-<body>
+<body class="astro-home">
+
+  <!-- Non-Blocking Toast Notification Banner -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">
+    <div class="toast-inner">
+      <div class="toast-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+      </div>
+      <div class="toast-copy">
+        <p id="toastTitle" class="toast-title">Consultation Request Ready</p>
+        <p id="toastMessage" class="toast-message">Connecting you with Pandit Gopal Purohit...</p>
+      </div>
+    </div>
+  </div>
 
   <!-- ==========================================================================
        SITE HEADER & NAVIGATION
@@ -492,7 +505,7 @@
         <!-- Header Controls (Language Switch + Actions + Mobile Toggle) -->
         <div class="header-controls">
           <div class="lang-switch" role="navigation" aria-label="Language switcher">
-            <a href="index.html" class="lang-btn" lang="hi" hreflang="hi-IN" title="हिंदी में देखें">हिंदी</a>
+            <a href="index.html" class="lang-btn" lang="hi" hreflang="hi-IN" title="हिंदी में देखें"><span class="desktop-only">हिंदी</span><span class="mobile-only-inline">हिं</span></a>
             <a href="en.html" class="lang-btn active" lang="en" hreflang="en-IN" aria-current="page" title="English Version">EN</a>
           </div>
 
@@ -505,9 +518,12 @@
             </button>
           </div>
 
+          <a href="#booking-section" class="mobile-only-inline mobile-header-book">Book</a>
+
           <!-- Mobile Toggle Button -->
-          <button class="mobile-toggle" aria-label="Open mobile navigation menu">
-            ☰
+          <button class="mobile-toggle" aria-label="Open mobile navigation menu" aria-expanded="false">
+            <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
       </div>
@@ -523,19 +539,60 @@
 
   <!-- Mobile Drawer Menu -->
   <div class="mobile-drawer" aria-label="Mobile Navigation Drawer">
-    <a href="#hero" class="nav-link">Home</a>
-    <a href="#about" class="nav-link">About Pandit Ji</a>
-    <a href="#services" class="nav-link">Astrology Services</a>
-    <a href="#horoscope" class="nav-link">Daily Rashi Insight</a>
-    <a href="#reviews" class="nav-link">Client Reviews</a>
-    <a href="#contact" class="nav-link">Location &amp; Contact</a>
-    <a href="index.html" class="nav-link" lang="hi" hreflang="hi-IN" style="color: var(--gold-primary);">🌐 हिंदी भाषा में देखें (Hindi Default)</a>
-    <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
-      <a href="tel:+919595895950" class="btn-primary" data-profile-link="tel" style="text-align: center;">
-        📞 Call: <span data-profile="contact.phone">+91 95958 95950</span>
+    <a href="#about" class="nav-link">
+      <span class="drawer-link-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+        About Pandit Ji
+      </span>
+      <span class="drawer-chevron">›</span>
+    </a>
+    <a href="#services" class="nav-link">
+      <span class="drawer-link-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        Vedic Services
+      </span>
+      <span class="drawer-chevron">›</span>
+    </a>
+    <a href="#horoscope" class="nav-link">
+      <span class="drawer-link-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        Daily Rashi (आजचे राशीभविष्य)
+      </span>
+      <span class="drawer-chevron">›</span>
+    </a>
+    <a href="#reviews" class="nav-link">
+      <span class="drawer-link-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Client Reviews (5.0 ★)
+      </span>
+      <span class="drawer-chevron">›</span>
+    </a>
+    <a href="#booking-section" class="nav-link">
+      <span class="drawer-link-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+        Book Consultation Slot
+      </span>
+      <span class="drawer-chevron">›</span>
+    </a>
+    <a href="#contact" class="nav-link">
+      <span class="drawer-link-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        Location &amp; Hours
+      </span>
+      <span class="drawer-chevron">›</span>
+    </a>
+    <a href="index.html" class="nav-link" lang="hi" hreflang="hi-IN" style="color: var(--gold-primary);">
+      <span class="drawer-link-left">🌐 हिंदी भाषा में देखें (Hindi Default)</span>
+      <span class="drawer-chevron">›</span>
+    </a>
+    <div class="drawer-cta-wrap">
+      <a href="tel:+919595895950" class="drawer-call-btn" data-profile-link="tel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Direct Call: <span data-profile="contact.phone">+91 95958 95950</span>
       </a>
-      <a href="https://wa.me/919595895950" target="_blank" rel="noopener" class="btn-whatsapp" data-profile-link="whatsapp" style="text-align: center; padding: 0.75rem; border-radius: 9999px; font-weight: 700;">
-        💬 Chat on WhatsApp
+      <a href="https://wa.me/919595895950" target="_blank" rel="noopener" class="drawer-wa-btn" data-profile-link="whatsapp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        Chat on WhatsApp
       </a>
     </div>
   </div>
@@ -548,30 +605,56 @@
       <img src="assets/images/jyotish-margdarshan-navagraha-vedic-astrology-hingoli.jpg" alt="Jyotish Margdarshan Navagraha Vedic Astrology Chart - Pandit Gopal Purohit Hingoli Maharashtra" title="Jyotish Margdarshan Navagraha & Sri Yantra" class="hero-bg-media" width="1376" height="768">
       <div class="hero-overlay-gradient"></div>
 
+      <!-- Mobile Animated Celestial Kundli Geometry -->
+      <div class="mobile-celestial-bg" aria-hidden="true">
+        <svg viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 6"/>
+          <circle cx="200" cy="200" r="150" stroke="currentColor" stroke-width="0.8"/>
+          <circle cx="200" cy="200" r="110" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 4"/>
+          <rect x="94" y="94" width="212" height="212" stroke="currentColor" stroke-width="0.7" transform="rotate(45 200 200)"/>
+          <line x1="50" y1="200" x2="350" y2="200" stroke="currentColor" stroke-width="0.5"/>
+          <line x1="200" y1="50" x2="200" y2="350" stroke="currentColor" stroke-width="0.5"/>
+          <circle cx="200" cy="50" r="3.5" fill="#F59E0B"/>
+          <circle cx="350" cy="200" r="3" fill="#FDE047"/>
+          <circle cx="94" cy="306" r="3.5" fill="#D97706"/>
+        </svg>
+      </div>
+
       <div class="container hero-content">
         <!-- Hero Text -->
         <div class="hero-text">
-          <div class="hero-badge-wrap">
-            <span class="hero-badge-dot"></span>
-            <span>Jyotish Gopal • Best Vedic Astrologer in <span data-profile="location.city">Hingoli</span>, <span data-profile="location.state">Maharashtra</span></span>
+          <div class="hero-pills-row">
+            <div class="hero-badge-wrap">
+              <span class="hero-badge-dot"></span>
+              <span>Jyotish Gopal • Vedic Astrologer in <span data-profile="location.city">Hingoli</span>, <span data-profile="location.state">Maharashtra</span></span>
+            </div>
+            <div class="mobile-only-inline mobile-hero-hours-pill live-status-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="live-status-text">Open Now • Online</span>
+            </div>
           </div>
 
           <span class="sanskrit-sub notranslate" translate="no" lang="sa">|| मङ्गलम् भगवान विष्णुः, मङ्गलम् गरुडध्वजः। <br> मङ्गलम् पुण्डरी काक्षः, मङ्गलाय तनो हरिः॥ ||</span>
           <h1>Unlock Your Destiny with <span class="title-gold">Pandit Gopal Purohit</span></h1>
 
           <p class="hero-lead">
-            Gain profound clarity in career, marriage, health, and spiritual growth through authentic Parashari Janam Kundli analysis by <strong>पंडित गोपाल पुरोहित</strong> (<strong>Pandit Gopal Purohit</strong> • <strong>Jyotish Gopal</strong>), trusted among the top Jyotish in Hingoli and Maharashtra.
+            Gain profound clarity in <strong>career, marriage, health, and spiritual growth</strong> through authentic Parashari Janam Kundli analysis by <strong>पंडित गोपाल पुरोहित</strong> (<strong>Pandit Gopal Purohit</strong> • <strong>Jyotish Gopal</strong>), trusted among the top Jyotish in Hingoli and Maharashtra.
           </p>
 
           <div class="hero-cta-group">
             <button class="btn-primary" data-modal="consultation">
-              ✨ Book Consultation
+              <svg class="mobile-only-inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+              <span class="desktop-only">✨ Book Consultation</span>
+              <span class="mobile-only-inline">Book Personal Consultation</span>
             </button>
             <a href="https://wa.me/919595895950" target="_blank" rel="noopener" class="btn-secondary btn-whatsapp" data-profile-link="whatsapp">
-              💬 WhatsApp Us
+              <svg class="mobile-only-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              <span class="desktop-only">💬 WhatsApp Us</span>
+              <span class="mobile-only-inline">WhatsApp Us</span>
             </a>
             <a href="tel:+919595895950" class="btn-secondary" data-profile-link="tel">
-              📞 <span data-profile="contact.phone">+91 95958 95950</span>
+              <svg class="mobile-only-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span class="desktop-only">📞</span> <span data-profile="contact.phone">+91 95958 95950</span>
             </a>
           </div>
 
@@ -590,7 +673,7 @@
             </div>
             <div class="metric-item">
               <span class="metric-number">100%</span>
-              <span class="metric-label">Confidential Consultations</span>
+              <span class="metric-label">Confidential Readings</span>
             </div>
           </div>
         </div>
@@ -608,15 +691,24 @@
               fetchpriority="high"
               decoding="async">
             <div class="hero-visual-badge">
-              <span>🕉️</span> Authentic Vedic Tradition
+              <span class="desktop-only">🕉️ Authentic Vedic Tradition</span>
+              <span class="mobile-only-inline">✦ Vedic Tradition</span>
             </div>
           </div>
           <div class="pandit-brief">
             <div class="pandit-brief-info">
+              <div class="mobile-only-inline mobile-spotlight-tag">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                <span>Authentic Parashari Jyotish</span>
+              </div>
               <h4 data-profile="astrologer.name">Pandit Gopal Purohit</h4>
               <p data-profile="astrologer.title">Senior Jyotish Margdarshak • Hingoli, Maharashtra</p>
+              <div class="mobile-only-flex mobile-spotlight-loc">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                <span><span data-profile="location.city">Hingoli</span>, <span data-profile="location.state">Maharashtra</span> • Worldwide Online</span>
+              </div>
             </div>
-            <span class="live-status-pill">🟢 Open Now • Available</span>
+            <span class="live-status-pill desktop-only">🟢 Open Now • Available</span>
           </div>
         </div>
       </div>
@@ -629,17 +721,23 @@
       <div class="container">
         <div class="trust-grid">
           <div class="trust-box">
-            <div class="trust-icon">💳</div>
+            <div class="trust-icon">
+              <span class="desktop-only">💳</span>
+              <svg class="mobile-only-inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            </div>
             <div>
               <h4>Accepts Cards &amp; UPI</h4>
               <p>Seamless digital payments via GooglePay, PhonePe, Cards.</p>
             </div>
           </div>
           <div class="trust-box">
-            <div class="trust-icon">🌐</div>
+            <div class="trust-icon">
+              <span class="desktop-only">🌐</span>
+              <svg class="mobile-only-inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
             <div>
-              <h4>In-Person &amp; Online</h4>
-              <p>Visit in <span data-profile="location.city">Hingoli</span> or schedule phone/video consultation worldwide.</p>
+              <h4>In-Person &amp; Online Worldwide</h4>
+              <p>Visit in <span data-profile="location.city">Hingoli</span> or schedule phone/video consultation.</p>
             </div>
           </div>
         </div>
@@ -661,7 +759,10 @@
           <!-- Service 1 -->
           <article class="service-card">
             <div class="service-header">
-              <div class="service-symbol">📜</div>
+              <div class="service-symbol">
+                <span class="desktop-only">📜</span>
+                <svg class="mobile-only-inline" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg>
+              </div>
               <span class="service-price-tag">Speciality</span>
             </div>
             <h3>Janam Kundli Analysis</h3>
@@ -673,14 +774,18 @@
               <li>Identification of Raj Yoga &amp; Kendra strengths</li>
             </ul>
             <button class="btn-book-service" data-modal="consultation" data-service="Janam Kundli Analysis">
-              Book This Reading →
+              <span class="desktop-only">Book This Reading →</span>
+              <span class="mobile-only-inline">Select &amp; Book →</span>
             </button>
           </article>
 
           <!-- Service 2 -->
           <article class="service-card">
             <div class="service-header">
-              <div class="service-symbol">💍</div>
+              <div class="service-symbol">
+                <span class="desktop-only">💍</span>
+                <svg class="mobile-only-inline" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></svg>
+              </div>
               <span class="service-price-tag">Popular</span>
             </div>
             <h3>Kundli Milan &amp; Marriage</h3>
@@ -692,14 +797,18 @@
               <li>Longevity, mutual harmony &amp; progeny forecast</li>
             </ul>
             <button class="btn-book-service" data-modal="consultation" data-service="Kundli Milan & Marriage">
-              Book Matchmaking →
+              <span class="desktop-only">Book Matchmaking →</span>
+              <span class="mobile-only-inline">Select &amp; Book →</span>
             </button>
           </article>
 
           <!-- Service 3 -->
           <article class="service-card">
             <div class="service-header">
-              <div class="service-symbol">🪔</div>
+              <div class="service-symbol">
+                <span class="desktop-only">🪔</span>
+                <svg class="mobile-only-inline" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              </div>
               <span class="service-price-tag">Puja</span>
             </div>
             <h3>Navchandi &amp; Shatchandi</h3>
@@ -711,14 +820,18 @@
               <li>Discuss preferred dates and puja details</li>
             </ul>
             <button class="btn-book-service" data-modal="consultation" data-service="Navchandi & Shatchandi">
-              Book Puja Consultation →
+              <span class="desktop-only">Book Puja Consultation →</span>
+              <span class="mobile-only-inline">Select &amp; Book →</span>
             </button>
           </article>
 
           <!-- Service 4 -->
           <article class="service-card">
             <div class="service-header">
-              <div class="service-symbol">🔱</div>
+              <div class="service-symbol">
+                <span class="desktop-only">🔱</span>
+                <svg class="mobile-only-inline" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+              </div>
               <span class="service-price-tag">Puja &amp; Jaap</span>
             </div>
             <h3>Rudraabhishek &amp; Mahamrutunjay Jaap</h3>
@@ -730,14 +843,18 @@
               <li>Discuss preferred dates and puja details</li>
             </ul>
             <button class="btn-book-service" data-modal="consultation" data-service="Rudraabhishek & Mahamrutunjay Jaap">
-              Book Puja &amp; Jaap →
+              <span class="desktop-only">Book Puja &amp; Jaap →</span>
+              <span class="mobile-only-inline">Select &amp; Book →</span>
             </button>
           </article>
 
           <!-- Service 5 -->
           <article class="service-card">
             <div class="service-header">
-              <div class="service-symbol">🏠</div>
+              <div class="service-symbol">
+                <span class="desktop-only">🏠</span>
+                <svg class="mobile-only-inline" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </div>
               <span class="service-price-tag">Shanti Puja</span>
             </div>
             <h3>Vastu Shanti, Grah Pravesh &amp; Navgrah Shanti</h3>
@@ -749,14 +866,18 @@
               <li>Navgrah Shanti puja arrangements</li>
             </ul>
             <button class="btn-book-service" data-modal="consultation" data-service="Vastu Shanti, Grah Pravesh & Navgrah Shanti">
-              Book Shanti Puja →
+              <span class="desktop-only">Book Shanti Puja →</span>
+              <span class="mobile-only-inline">Select &amp; Book →</span>
             </button>
           </article>
 
           <!-- Service 6 -->
           <article class="service-card">
             <div class="service-header">
-              <div class="service-symbol">💎</div>
+              <div class="service-symbol">
+                <span class="desktop-only">💎</span>
+                <svg class="mobile-only-inline" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
+              </div>
               <span class="service-price-tag">Authentic</span>
             </div>
             <h3>Gemstone &amp; Yantra Advice</h3>
@@ -768,7 +889,8 @@
               <li>Avoid harmful wear of conflicting stones</li>
             </ul>
             <button class="btn-book-service" data-modal="consultation" data-service="Gemstone & Yantra Advice">
-              Get Gemstone Advice →
+              <span class="desktop-only">Get Gemstone Advice →</span>
+              <span class="mobile-only-inline">Select &amp; Book →</span>
             </button>
           </article>
         </div>
@@ -824,7 +946,7 @@
               <div class="check-item"><span>✓</span> Specific Questions &amp; Priorities</div>
             </div>
 
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <div class="about-cta-row" style="display: flex; gap: 1rem; flex-wrap: wrap;">
               <button class="btn-primary" data-modal="consultation">
                 Schedule Your Session
               </button>
@@ -842,10 +964,13 @@
          ========================================================================== -->
     <section id="horoscope" class="horoscope-section">
       <div class="container">
-        <div class="section-head">
-          <span class="sanskrit-sub">दैनिक राशि मार्गदर्शन</span>
-          <h2>Explore Your <span class="title-gold">Rashi &amp; Cosmic Energy</span></h2>
-          <p>Select your Moon Sign (Rashi) to discover your ruling planet, lucky gemstone, colors, and today's cosmic guidance.</p>
+        <div class="horoscope-head-row">
+          <div class="section-head">
+            <span class="sanskrit-sub">Aaj Ka Rashifal</span>
+            <h2>Explore Your <span class="title-gold">Rashi &amp; Cosmic Energy</span></h2>
+            <p class="desktop-only">Select your Moon Sign (Rashi) to discover your ruling planet, lucky gemstone, colors, and today's cosmic guidance.</p>
+          </div>
+          <span class="mobile-only-inline mobile-rashi-hint">Tap Rashi to View</span>
         </div>
 
         <!-- Rashi Selector Buttons -->
@@ -867,9 +992,14 @@
         <!-- Dynamic Rashi Card -->
         <div class="rashi-card">
           <div class="rashi-summary-col">
-            <span class="rashi-big-icon">♈</span>
-            <div class="rashi-name-en">Mesh (Aries)</div>
-            <div class="rashi-name-hi">मेष राशि</div>
+            <div class="rashi-summary-head">
+              <span class="rashi-big-icon">♈</span>
+              <div>
+                <div class="rashi-name-en">Mesh (Aries)</div>
+                <div class="rashi-name-hi">मेष राशि</div>
+              </div>
+            </div>
+            <span class="mobile-only-inline rashi-auspicious-pill">Auspicious Day</span>
 
             <div class="rashi-meta-grid">
               <div class="rashi-meta-item">
@@ -903,6 +1033,21 @@
               </div>
               <div class="rashi-tip">
                 <span>✦ Precaution:</span> <div class="rashi-tip-donts">Avoid impatience, anger during arguments, and unnecessary confrontation.</div>
+              </div>
+            </div>
+
+            <div class="mobile-only mobile-rashi-stats">
+              <div class="mobile-rashi-stat">
+                <span class="mobile-rashi-stat-lbl">Lucky Color</span>
+                <span class="mobile-rashi-stat-val rashi-val-color">Saffron Gold</span>
+              </div>
+              <div class="mobile-rashi-stat">
+                <span class="mobile-rashi-stat-lbl">Lucky Number</span>
+                <span class="mobile-rashi-stat-val rashi-val-num-mobile">9, 1</span>
+              </div>
+              <div class="mobile-rashi-stat">
+                <span class="mobile-rashi-stat-lbl">Mantra</span>
+                <span class="mobile-rashi-stat-val rashi-val-mantra" style="font-family: 'Noto Sans Devanagari', sans-serif;">ॐ अं अंगारकाय नमः</span>
               </div>
             </div>
 
@@ -995,6 +1140,75 @@
             </p>
             <div class="verified-tag">✓ Verified Client Experience</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         MOBILE QUICK CONSULTATION BOOKING SECTION
+         ========================================================================== -->
+    <section id="booking-section" class="mobile-booking-section">
+      <div class="container">
+        <div class="mobile-booking-card">
+          <div class="mobile-booking-head">
+            <span class="mobile-booking-eyebrow">Reserve Your Reading</span>
+            <h3>Book Kundli Consultation</h3>
+            <p>Share your birth details to schedule a private session with <span data-profile="astrologer.name">Pandit Gopal Purohit</span>.</p>
+          </div>
+
+          <form id="mobile-booking-form" class="mobile-booking-form booking-form-action">
+            <div class="mobile-field">
+              <label for="mobile-name">Full Name *</label>
+              <input type="text" id="mobile-name" name="name" class="mobile-input" required placeholder="Enter your full name">
+            </div>
+
+            <div class="mobile-field-row-2">
+              <div class="mobile-field">
+                <label for="mobile-dob">Date of Birth *</label>
+                <input type="date" id="mobile-dob" name="dob" class="mobile-input" required style="color-scheme: dark;">
+              </div>
+              <div class="mobile-field">
+                <label for="mobile-tob">Birth Time (Optional)</label>
+                <input type="time" id="mobile-tob" name="tob" class="mobile-input" style="color-scheme: dark;">
+              </div>
+            </div>
+
+            <div class="mobile-field">
+              <label for="mobile-pob">Place of Birth (City, State) *</label>
+              <input type="text" id="mobile-pob" name="pob" class="mobile-input" required placeholder="e.g., Hingoli, Maharashtra">
+            </div>
+
+            <div class="mobile-field">
+              <label>Consultation Mode</label>
+              <div class="mobile-mode-grid">
+                <label class="mobile-mode-option">
+                  <input type="radio" name="consultMode" value="Phone / Video Call" checked>
+                  <div class="mobile-mode-pill">📱 Phone / Video Call</div>
+                </label>
+                <label class="mobile-mode-option">
+                  <input type="radio" name="consultMode" value="In-Person (Hingoli)">
+                  <div class="mobile-mode-pill">🏛️ In-Person Hingoli</div>
+                </label>
+              </div>
+            </div>
+
+            <div class="mobile-field">
+              <label for="mobile-service">Consultation Topic</label>
+              <select id="mobile-service" name="service" class="mobile-input">
+                <option value="Janam Kundli Analysis">Janam Kundli Analysis (Complete Reading)</option>
+                <option value="Kundli Milan & Marriage">Kundli Milan &amp; Marriage Compatibility</option>
+                <option value="Navchandi & Shatchandi">Navchandi &amp; Shatchandi Paath</option>
+                <option value="Rudraabhishek & Mahamrutunjay Jaap">Rudraabhishek &amp; Mahamrutunjay Jaap</option>
+                <option value="Vastu Shanti, Grah Pravesh & Navgrah Shanti">Vastu Shanti, Grah Pravesh &amp; Navgrah Shanti</option>
+                <option value="Gemstone & Yantra Advice">Gemstone &amp; Yantra Advice</option>
+              </select>
+            </div>
+
+            <button type="submit" class="mobile-booking-submit">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+              <span>Confirm via WhatsApp / Request Slot</span>
+            </button>
+          </form>
         </div>
       </div>
     </section>
@@ -1299,6 +1513,24 @@
     <a href="https://wa.me/919595895950" target="_blank" rel="noopener" class="fab-btn fab-wa" data-profile-link="whatsapp" aria-label="WhatsApp Pandit Gopal Purohit">
       💬
       <span class="fab-tooltip">WhatsApp Now</span>
+    </a>
+  </div>
+
+  <!-- ==========================================================================
+       STICKY BOTTOM MOBILE ACTION BAR
+       ========================================================================== -->
+  <div class="mobile-bottom-bar" role="region" aria-label="Quick Contact Actions">
+    <a href="tel:+919595895950" class="mobile-bar-btn mobile-bar-call" data-profile-link="tel">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Call Now</span>
+    </a>
+    <a href="https://wa.me/919595895950?text=Namaste%20Pandit%20Gopal%20Ji%2C%20I%20visited%20jyotishgopal.com%20and%20would%20like%20guidance." target="_blank" rel="noopener" class="mobile-bar-btn mobile-bar-wa" data-profile-link="whatsapp">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="#booking-section" class="mobile-bar-btn mobile-bar-book">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+      <span>Book Reading</span>
     </a>
   </div>
 

@@ -1808,6 +1808,87 @@ textarea.form-control {
 }
 
 /* ==========================================================================
+   MOBILE-ONLY ELEMENTS & TOAST BANNER (HIDDEN ON DESKTOP)
+   ========================================================================== */
+.mobile-only,
+.mobile-only-flex,
+.mobile-only-inline,
+.mobile-celestial-bg,
+.mobile-booking-section,
+.mobile-bottom-bar {
+  display: none;
+}
+
+.hero-pills-row,
+.rashi-summary-head {
+  display: contents;
+}
+
+.toast-banner {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translate(-50%, -24px);
+  width: min(calc(100% - 2rem), 420px);
+  z-index: 2500;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+}
+
+.toast-banner.visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.toast-inner {
+  background: linear-gradient(180deg, rgba(24, 33, 62, 0.94) 0%, rgba(12, 17, 36, 0.97) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(234, 179, 8, 0.42);
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.8), 0 0 24px rgba(234, 179, 8, 0.14);
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.toast-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #FBBF24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toast-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FDE68A;
+  line-height: 1.25;
+}
+
+.toast-message {
+  font-size: 0.72rem;
+  color: #CBD5E1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
    RESPONSIVE DESIGN (TABLETS & MOBILE)
    ========================================================================== */
 @media (max-width: 1140px) {
@@ -1815,6 +1896,17 @@ textarea.form-control {
     display: none;
   }
   .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-toggle .icon-close {
+    display: none;
+  }
+  .mobile-toggle.is-open .icon-menu {
+    display: none;
+  }
+  .mobile-toggle.is-open .icon-close {
     display: block;
   }
   /* Mobile Menu Drawer available on smaller laptops, tablets & mobile */
@@ -1873,69 +1965,1569 @@ textarea.form-control {
   }
 }
 
+/* ==========================================================================
+   MOBILE-FIRST LUXURY VEDIC EXPERIENCE (<= 768px)
+   ========================================================================== */
 @media (max-width: 768px) {
+  .desktop-only {
+    display: none !important;
+  }
+  .mobile-only {
+    display: block;
+  }
+  .mobile-only-flex {
+    display: flex;
+  }
+  .mobile-only-inline {
+    display: inline-flex;
+  }
+
   .container {
     padding-left: 1rem;
     padding-right: 1rem;
   }
-  .nav-inner {
-    gap: 0.5rem;
+
+  /* Body Layout & Cosmic Canvas */
+  body.astro-home {
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+    background-color: #070B19;
   }
+
+  body.astro-home main {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: clip;
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, rgba(253, 224, 71, 0.45), transparent),
+      radial-gradient(1px 1px at 90px 140px, rgba(248, 250, 252, 0.35), transparent),
+      radial-gradient(1.5px 1.5px at 180px 70px, rgba(234, 179, 8, 0.4), transparent),
+      radial-gradient(1px 1px at 260px 210px, rgba(248, 250, 252, 0.25), transparent),
+      radial-gradient(1px 1px at 340px 110px, rgba(253, 224, 71, 0.35), transparent);
+    background-size: 380px 260px;
+  }
+
+  body.astro-home section[id] {
+    scroll-margin-top: 68px;
+  }
+
+  /* 1. Top Devotional Marquee Banner */
+  body.astro-home .spiritual-marquee {
+    order: 1;
+    margin-top: 0;
+    background: #0B0F20;
+    border-top: none;
+    border-bottom: 1px solid rgba(234, 179, 8, 0.2);
+    box-shadow: none;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: rgba(251, 191, 36, 0.95);
+    line-height: 1.4;
+  }
+
+  body.astro-home .spiritual-marquee-track {
+    animation: spiritual-marquee-mobile 26s linear infinite;
+  }
+
+  body.astro-home .spiritual-marquee-group {
+    padding: 0.38rem 0.75rem;
+  }
+
+  /* 2. Sticky Mobile App Header */
+  body.astro-home .site-header {
+    order: 2;
+    position: sticky;
+    top: 0;
+    background: rgba(7, 11, 25, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(234, 179, 8, 0.16);
+    box-shadow: none;
+  }
+
+  body.astro-home .site-header.scrolled {
+    background: rgba(7, 11, 25, 0.97);
+    border-bottom-color: rgba(234, 179, 8, 0.28);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+  }
+
+  body.astro-home .site-header .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .nav-inner {
+    height: 56px;
+    gap: 0.4rem;
+  }
+
   .nav-actions {
     display: none;
   }
+
   .brand-logo {
-    gap: 0.55rem;
+    gap: 0.45rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    padding: 2px;
+    background: linear-gradient(135deg, #D97706 0%, #FDE047 50%, #F59E0B 100%);
+    box-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
+  }
+
+  .brand-icon img {
+    border-radius: 9999px;
+    background: #070B19;
+  }
+
+  .brand-text {
     min-width: 0;
   }
-  .brand-icon {
-    width: 36px;
-    height: 36px;
-  }
+
   .brand-title {
-    font-size: 0.92rem;
-  }
-  .brand-subtitle {
-    font-size: 0.6rem;
-    letter-spacing: 0.03em;
-  }
-  .header-controls {
-    gap: 0.4rem;
-  }
-  .lang-btn {
-    padding: 0.24rem 0.52rem;
     font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #F8FAFC;
   }
+
+  .brand-subtitle {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 0.595rem;
+    color: rgba(251, 191, 36, 0.9);
+    text-transform: none;
+    letter-spacing: 0.01em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-controls {
+    gap: 0.3rem;
+  }
+
+  /* Compact Single-Tap Language Toggle in Mobile Header */
+  body.astro-home .lang-switch {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+
+  body.astro-home .lang-btn.active {
+    display: none;
+  }
+
+  body.astro-home .lang-btn:not(.active) {
+    padding: 0.34rem 0.5rem;
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(13, 19, 38, 0.9);
+    border: 1px solid rgba(234, 179, 8, 0.25);
+    color: #FCD34D;
+  }
+
+  .mobile-header-book {
+    align-items: center;
+    justify-content: center;
+    padding: 0.42rem 0.72rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #F59E0B 0%, #EAB308 50%, #CA8A04 100%);
+    box-shadow: 0 8px 24px -4px rgba(234, 179, 8, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    color: #050814;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .mobile-header-book:active {
+    transform: scale(0.97);
+  }
+
   .mobile-toggle {
-    padding: 0.3rem;
-    font-size: 1.35rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    background: rgba(13, 19, 38, 0.9);
+    border: 1px solid rgba(234, 179, 8, 0.25);
+    color: #FCD34D;
+    padding: 0;
+    font-size: 1rem;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .mobile-toggle:active {
+    transform: scale(0.95);
+  }
+
+  .mobile-toggle .icon-close {
+    display: none;
+  }
+  .mobile-toggle.is-open .icon-menu {
+    display: none;
+  }
+  .mobile-toggle.is-open .icon-close {
+    display: block;
+  }
+
+  /* Slide-Down Glass Navigation Drawer */
+  body.astro-home .mobile-drawer {
+    top: 58px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 58px);
+    background: rgba(7, 11, 25, 0.98);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-top: 1px solid rgba(234, 179, 8, 0.15);
+    border-bottom: 1px solid rgba(234, 179, 8, 0.3);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.95);
+    padding: 1rem 1rem 1.25rem;
+    gap: 0.3rem;
+    transform: translateY(-16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  }
+
+  body.astro-home .mobile-drawer.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.astro-home .mobile-drawer .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.72rem 0.85rem;
+    border-radius: 12px;
+    border-bottom: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #E2E8F0;
+  }
+
+  body.astro-home .mobile-drawer .nav-link:hover,
+  body.astro-home .mobile-drawer .nav-link:active {
+    background: rgba(245, 158, 11, 0.1);
+    color: #FCD34D;
+  }
+
+  .drawer-link-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .drawer-link-left svg {
+    color: #FBBF24;
+    flex-shrink: 0;
+  }
+
+  .drawer-chevron {
+    color: #64748B;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .drawer-cta-wrap {
+    margin-top: 0.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(234, 179, 8, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .drawer-call-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: #0D1326;
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #FCD34D;
+  }
+
+  .drawer-wa-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: #059669;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* Mobile Section Sequence */
+  body.astro-home #hero { order: 1; }
+  body.astro-home .trust-strip { order: 2; }
+  body.astro-home #horoscope { order: 3; }
+  body.astro-home #services { order: 4; }
+  body.astro-home #about { order: 5; }
+  body.astro-home #reviews { order: 6; }
+  body.astro-home #booking-section { order: 7; }
+  body.astro-home #contact { order: 8; }
+  body.astro-home #faq { order: 9; }
+
+  /* 3. Hero Section (Mobile Hierarchy) */
+  .hero-section {
+    padding: 1.25rem 0 1.5rem;
+    background: transparent;
+  }
+
+  .hero-bg-media,
+  .hero-overlay-gradient {
+    display: none;
+  }
+
+  .mobile-celestial-bg {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 500px;
+    opacity: 0.25;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .mobile-celestial-bg svg {
+    width: 100%;
+    height: 100%;
+    color: rgba(251, 191, 36, 0.5);
+    animation: celestial-spin 80s linear infinite;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hero-text {
+    display: contents;
+  }
+
+  .hero-pills-row {
+    order: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-badge-wrap {
+    margin-bottom: 0;
+    padding: 0.28rem 0.65rem;
+    background: rgba(13, 19, 38, 0.9);
+    border: 1px solid rgba(234, 179, 8, 0.25);
+    color: #E2E8F0;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .hero-badge-dot {
+    width: 6px;
+    height: 6px;
+    background: #34D399;
+    box-shadow: 0 0 8px #34D399;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  .mobile-hero-hours-pill {
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 9999px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    font-size: 10px;
+    font-weight: 500;
+    color: #FCD34D;
+  }
+
+  .mobile-hero-hours-pill.closed {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.25);
+    color: #FCD34D;
+  }
+
+  .hero-text .sanskrit-sub {
+    order: 2;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: rgba(251, 191, 36, 0.95);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    background: rgba(245, 158, 11, 0.06);
+    border-left: 2px solid #FBBF24;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0 8px 8px 0;
+    display: block;
+  }
+
+  .hero-text .sanskrit-sub::before,
+  .hero-text .sanskrit-sub::after {
+    display: none;
+  }
+
+  .hero-text h1 {
+    order: 3;
+    font-size: 1rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: #F8FAFC;
+    margin-bottom: 0.95rem;
+  }
+
+  html[lang="en"] .hero-text h1 {
+    font-size: 1.65rem;
+    text-transform: uppercase;
+  }
+
+  .hero-text h1 .title-gold {
+    background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Compact Astrologer Spotlight Card right below Headline */
+  .hero-visual-card {
+    order: 4;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(24, 33, 62, 0.85) 0%, rgba(12, 17, 36, 0.94) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(234, 179, 8, 0.38);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.75), 0 0 24px rgba(234, 179, 8, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .hero-image-wrap,
+  .hero-profile-image {
+    width: 96px;
+    height: 112px;
+    aspect-ratio: auto;
+    margin-bottom: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    flex-shrink: 0;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  .hero-image-wrap img {
+    object-position: top center;
+  }
+
+  .hero-visual-badge {
+    display: block;
+    bottom: 4px;
+    left: 4px;
+    right: 4px;
+    padding: 2px 4px;
+    border-radius: 6px;
+    background: rgba(5, 8, 20, 0.86);
+    border: 1px solid rgba(234, 179, 8, 0.32);
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #FCD34D;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pandit-brief {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pandit-brief-info {
+    width: 100%;
+  }
+
+  .mobile-spotlight-tag {
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 9999px;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    font-size: 9px;
+    font-weight: 600;
+    color: #FCD34D;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.35rem;
+  }
+
+  .pandit-brief-info h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  .pandit-brief-info p {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: rgba(251, 191, 36, 0.95);
+    margin-bottom: 0.3rem;
+    line-height: 1.35;
+  }
+
+  .mobile-spotlight-loc {
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 11px;
+    color: #CBD5E1;
+  }
+
+  .mobile-spotlight-loc svg {
+    color: #FBBF24;
+    flex-shrink: 0;
+  }
+
+  .mobile-spotlight-loc span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-lead {
+    order: 5;
+    font-size: 13px;
+    line-height: 1.62;
+    color: #CBD5E1;
+    margin-bottom: 1rem;
+  }
+
+  .hero-lead strong {
+    color: #FDE68A;
+    font-weight: 500;
+  }
+
+  .hero-cta-group {
+    order: 6;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-cta-group .btn-primary {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #F59E0B 0%, #EAB308 50%, #CA8A04 100%);
+    box-shadow: 0 8px 24px -4px rgba(234, 179, 8, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    color: #050814;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .hero-cta-group .btn-whatsapp {
+    padding: 0.75rem;
+    border-radius: 12px;
+    background: #059669;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: none;
+  }
+
+  .hero-cta-group .btn-secondary:not(.btn-whatsapp) {
+    padding: 0.75rem;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(16, 23, 46, 0.78) 0%, rgba(10, 15, 31, 0.88) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.22);
+    color: #FDE68A;
+    font-size: 0.75rem;
+    font-weight: 600;
   }
 
   .hero-trust-metrics {
-    flex-wrap: wrap;
-    gap: 1.5rem;
+    order: 7;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.625rem;
+    border-top: none;
+    padding-top: 0;
   }
-  .services-grid,
-  .reviews-grid {
+
+  .metric-item {
+    background: linear-gradient(180deg, rgba(16, 23, 46, 0.78) 0%, rgba(10, 15, 31, 0.88) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(234, 179, 8, 0.2);
+    border-radius: 12px;
+    padding: 0.75rem 2.85rem;;
+  }
+
+  .metric-number {
+    font-size: 1.25rem;
+    background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .metric-label {
+    font-size: 10px;
+    color: #94A3B8;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-top: 0.2rem;
+  }
+
+  /* 4. Quick Trust & Consultation Mode Badges */
+  .trust-strip {
+    background: transparent;
+    border: none;
+    padding: 0 0 1.5rem;
+  }
+
+  .trust-grid {
     grid-template-columns: 1fr;
+    gap: 0.625rem;
   }
+
+  .trust-box {
+    padding: 0.75rem;
+    border-radius: 12px;
+    gap: 0.75rem;
+    background: linear-gradient(180deg, rgba(16, 23, 46, 0.78) 0%, rgba(10, 15, 31, 0.88) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.2);
+  }
+
+  .trust-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #FBBF24;
+    font-size: 1rem;
+  }
+
+  .trust-box h4 {
+    font-size: 12px;
+    color: #F1F5F9;
+    margin-bottom: 0.1rem;
+  }
+
+  .trust-box p {
+    font-size: 11px;
+    color: #94A3B8;
+    line-height: 1.35;
+  }
+
+  /* Compact Left-Aligned Section Headers on Mobile */
+  body.astro-home .section-head {
+    text-align: left;
+    margin: 0 0 0.875rem 0;
+    max-width: 100%;
+  }
+
+  body.astro-home .section-head .sanskrit-sub {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #FBBF24;
+    margin-bottom: 0.15rem;
+    display: block;
+  }
+
+  body.astro-home .section-head .sanskrit-sub::before,
+  body.astro-home .section-head .sanskrit-sub::after {
+    display: none;
+  }
+
+  body.astro-home .section-head h2 {
+    font-size: 1.15rem;
+    line-height: 1.28;
+    margin-bottom: 0.2rem;
+    color: #F8FAFC;
+  }
+
+  body.astro-home .section-head p {
+    font-size: 11px;
+    color: #94A3B8;
+    line-height: 1.45;
+  }
+
+  /* 5. Interactive Daily Rashi (Horizontal Scroll Pills + Compact Glass Card) */
+  .horoscope-section {
+    padding: 0 0 1.75rem;
+    background: transparent;
+    border: none;
+  }
+
+  .horoscope-head-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .horoscope-head-row .section-head {
+    margin-bottom: 0;
+  }
+
+  .mobile-rashi-hint {
+    align-items: center;
+    white-space: nowrap;
+    font-size: 10px;
+    color: #94A3B8;
+    background: #0D1326;
+    border: 1px solid rgba(234, 179, 8, 0.18);
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .rashi-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.5rem;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .rashi-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rashi-btn {
+    flex-shrink: 0;
+    padding: 0.5rem 0.78rem;
+    border-radius: 12px;
+    font-size: 12px;
+    background: rgba(13, 19, 38, 0.9);
+    border: 1px solid rgba(234, 179, 8, 0.2);
+    color: #CBD5E1;
+  }
+
+  .rashi-btn.active {
+    background: linear-gradient(90deg, #F59E0B, #D97706);
+    border-color: #F59E0B;
+    color: #050814;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(234, 179, 8, 0.35);
+  }
+
+  .rashi-card {
+    padding: 1rem;
+    border-radius: 16px;
+    gap: 0;
+    background: linear-gradient(180deg, rgba(24, 33, 62, 0.85) 0%, rgba(12, 17, 36, 0.94) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.38);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.75), 0 0 24px rgba(234, 179, 8, 0.08);
+  }
+
+  .rashi-summary-col {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    text-align: left;
+    padding-right: 0;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(234, 179, 8, 0.15);
+  }
+
+  .rashi-summary-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .rashi-big-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    color: #FCD34D;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0;
+    filter: none;
+    flex-shrink: 0;
+  }
+
+  .rashi-name-en {
+    font-size: 0.98rem;
+    line-height: 1.25;
+  }
+
+  .rashi-name-hi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 11px;
+    color: #FBBF24;
+    margin-bottom: 0;
+  }
+
+  .rashi-auspicious-pill {
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    font-size: 10px;
+    font-weight: 600;
+    color: #6EE7B7;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .rashi-meta-grid {
+    display: none;
+  }
+
+  .rashi-insights-col h4 {
+    display: none;
+  }
+
+  .rashi-guidance-text {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #E2E8F0;
+    margin-bottom: 0.8rem;
+  }
+
+  .rashi-dos-donts {
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .rashi-tip {
+    font-size: 11px;
+    color: #CBD5E1;
+  }
+
+  .mobile-rashi-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(234, 179, 8, 0.12);
+    text-align: center;
+    margin-bottom: 0.85rem;
+  }
+
+  .mobile-rashi-stat {
+    background: rgba(7, 11, 25, 0.72);
+    border: 1px solid rgba(234, 179, 8, 0.12);
+    border-radius: 8px;
+    padding: 0.5rem 0.35rem;
+    min-width: 0;
+  }
+
+  .mobile-rashi-stat-lbl {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94A3B8;
+    display: block;
+  }
+
+  .mobile-rashi-stat-val {
+    font-size: 11px;
+    font-weight: 600;
+    color: #FCD34D;
+    margin-top: 0.15rem;
+    display: block;
+    line-height: 1.25;
+  }
+
+  .rashi-insights-col .btn-primary {
+    width: 100%;
+    border-radius: 12px;
+    font-size: 12px !important;
+    padding: 0.7rem 1rem !important;
+  }
+
+  /* 6. Core Vedic Services (Compact Mobile Cards) */
+  .services-section {
+    padding: 0 0 1.75rem;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .service-card {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.15rem;
+    padding: 0.9rem;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(16, 23, 46, 0.78) 0%, rgba(10, 15, 31, 0.88) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.2);
+  }
+
+  .service-card::before {
+    display: none;
+  }
+
+  .service-card::after {
+    content: '';
+    grid-column: 1 / -1;
+    grid-row: 4;
+    align-self: start;
+    border-top: 1px solid rgba(234, 179, 8, 0.12);
+    margin-top: 0.75rem;
+    pointer-events: none;
+  }
+
+  .service-header {
+    display: contents;
+  }
+
+  .service-symbol {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #FBBF24;
+    margin-top: 2px;
+  }
+
+  .service-card h3 {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.88rem;
+    line-height: 1.3;
+    margin-bottom: 0;
+  }
+
+  .service-hindi {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: rgba(252, 211, 77, 0.9);
+    margin-bottom: 0.25rem;
+  }
+
+  .service-card p {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: #CBD5E1;
+    margin-bottom: 0;
+  }
+
+  .service-features-list {
+    display: none;
+  }
+
+  .service-price-tag {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    justify-self: start;
+    align-self: center;
+    margin-top: 1.4rem;
+    padding: 0;
+    background: none;
+    border: none;
+    font-size: 10px;
+    font-weight: 500;
+    color: #94A3B8;
+  }
+
+  .service-card .btn-book-service {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    justify-self: end;
+    align-self: center;
+    width: auto;
+    margin-top: 1.4rem;
+    padding: 0.42rem 0.75rem;
+    border-radius: 8px;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #FCD34D;
+    font-size: 11px;
+  }
+
+  /* 7. Compact About / First Visit Card */
+  .about-section {
+    padding: 0 0 1.75rem;
+    background: transparent;
+    border: none;
+  }
+
+  .about-grid {
+    gap: 0;
+  }
+
+  .about-media-col {
+    display: none;
+  }
+
+  .about-text-col {
+    background: linear-gradient(180deg, rgba(16, 23, 46, 0.78) 0%, rgba(10, 15, 31, 0.88) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.2);
+    border-radius: 16px;
+    padding: 1rem;
+  }
+
+  .about-text-col .sanskrit-sub {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #FBBF24;
+    margin-bottom: 0.15rem;
+  }
+
+  .about-text-col .sanskrit-sub::before,
+  .about-text-col .sanskrit-sub::after {
+    display: none;
+  }
+
+  .about-text-col h2 {
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .about-desc {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #CBD5E1;
+    margin-bottom: 0.9rem;
+  }
+
+  .first-visit-box {
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .first-visit-box h4 {
+    font-size: 12px;
+  }
+
+  .first-visit-box p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .visit-checklist {
+    gap: 0.55rem;
+    margin-bottom: 0;
+  }
+
+  .check-item {
+    font-size: 11px;
+  }
+
+  .about-cta-row {
+    display: none !important;
+  }
+
+  /* 8. Client Reviews (Horizontal Swipeable Card Strip) */
+  .reviews-section {
+    padding: 0 0 1.75rem;
+    background: transparent;
+    border: none;
+  }
+
+  .reviews-header-bar {
+    margin-bottom: 0.85rem;
+    gap: 0.75rem;
+  }
+
+  .reviews-header-bar .sanskrit-sub {
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: #FBBF24;
+    margin-bottom: 0.15rem;
+  }
+
+  .reviews-header-bar .sanskrit-sub::before,
+  .reviews-header-bar .sanskrit-sub::after {
+    display: none;
+  }
+
+  .reviews-header-bar h2 {
+    font-size: 1.15rem;
+  }
+
+  .big-rating {
+    font-size: 2rem;
+  }
+
+  .stars-row {
+    font-size: 0.95rem;
+  }
+
+  #add-review-btn {
+    padding: 0.48rem 0.9rem;
+    font-size: 0.75rem;
+  }
+
+  .reviews-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.75rem;
+    scroll-snap-type: x mandatory;
+    margin-bottom: 0;
+    padding-bottom: 0.25rem;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .reviews-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .review-card {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    padding: 1rem;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(16, 23, 46, 0.78) 0%, rgba(10, 15, 31, 0.88) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.2);
+  }
+
+  .reviewer-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 0.88rem;
+  }
+
+  .reviewer-name {
+    font-size: 0.88rem;
+  }
+
+  .review-body {
+    font-size: 12px;
+    line-height: 1.55;
+    margin-bottom: 0.75rem;
+  }
+
+  /* 9. Mobile-First Quick Consultation Booking Card */
+  .mobile-booking-section {
+    display: block;
+    padding: 0 0 1.75rem;
+  }
+
+  .mobile-booking-card {
+    background: linear-gradient(180deg, rgba(24, 33, 62, 0.85) 0%, rgba(12, 17, 36, 0.94) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(234, 179, 8, 0.38);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.75), 0 0 24px rgba(234, 179, 8, 0.08);
+    border-radius: 16px;
+    padding: 1rem;
+  }
+
+  .mobile-booking-head {
+    margin-bottom: 0.95rem;
+  }
+
+  .mobile-booking-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #FBBF24;
+    display: block;
+  }
+
+  .mobile-booking-head h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin-top: 0.15rem;
+  }
+
+  .mobile-booking-head p {
+    font-size: 11px;
+    color: #CBD5E1;
+    margin-top: 0.2rem;
+    line-height: 1.45;
+  }
+
+  .mobile-booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .mobile-field-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+  }
+
+  .mobile-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(253, 230, 138, 0.92);
+    margin-bottom: 0.25rem;
+  }
+
+  .mobile-input {
+    width: 100%;
+    padding: 0.625rem 0.85rem;
+    border-radius: 12px;
+    background: rgba(5, 8, 20, 0.9);
+    border: 1px solid rgba(234, 179, 8, 0.25);
+    font-size: 12px;
+    color: #F1F5F9;
+    transition: border-color 0.2s ease;
+  }
+
+  .mobile-input:focus {
+    outline: none;
+    border-color: #FBBF24;
+  }
+
+  .mobile-input::placeholder {
+    color: #64748B;
+  }
+
+  .mobile-mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .mobile-mode-option {
+    cursor: pointer;
+    position: relative;
+  }
+
+  .mobile-mode-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mobile-mode-pill {
+    padding: 0.625rem 0.5rem;
+    border-radius: 12px;
+    background: rgba(5, 8, 20, 0.8);
+    border: 1px solid rgba(234, 179, 8, 0.2);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: #CBD5E1;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-mode-option input:checked + .mobile-mode-pill {
+    border-color: #FBBF24;
+    background: rgba(245, 158, 11, 0.16);
+    color: #FCD34D;
+    font-weight: 600;
+  }
+
+  .mobile-booking-submit {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #F59E0B 0%, #EAB308 50%, #CA8A04 100%);
+    box-shadow: 0 8px 24px -4px rgba(234, 179, 8, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    color: #050814;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .mobile-booking-submit:active {
+    transform: scale(0.98);
+  }
+
+  /* 10. Contact, Location, Hours & FAQ (Compact Glass Cards) */
+  .contact-section {
+    padding: 0 0 1.75rem;
+    background: transparent;
+    border: none;
+  }
+
+  .contact-grid {
+    gap: 0.75rem;
+  }
+
+  .contact-info-col {
+    gap: 0.625rem;
+  }
+
+  .contact-box {
+    padding: 0.875rem;
+    border-radius: 14px;
+    gap: 0.75rem;
+    background: linear-gradient(180deg, rgba(16, 23, 46, 0.78) 0%, rgba(10, 15, 31, 0.88) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.2);
+  }
+
+  .contact-box-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+
+  .contact-box h4 {
+    font-size: 0.88rem;
+  }
+
+  .contact-box p,
+  .contact-box a {
+    font-size: 12px;
+  }
+
+  .hours-card {
+    padding: 1rem;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(16, 23, 46, 0.78) 0%, rgba(10, 15, 31, 0.88) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.2);
+  }
+
+  .hours-card h3 {
+    font-size: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .hours-table td {
+    padding: 0.45rem 0;
+    font-size: 12px;
+  }
+
+  .faq-section {
+    padding: 0 0 1.75rem;
+    background: transparent;
+  }
+
+  .faq-list {
+    gap: 0.625rem;
+  }
+
+  .faq-item {
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(16, 23, 46, 0.78) 0%, rgba(10, 15, 31, 0.88) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.2);
+  }
+
+  .faq-question {
+    padding: 0.875rem 1rem;
+    font-size: 13px;
+    gap: 0.75rem;
+  }
+
+  .faq-answer {
+    padding: 0 1rem;
+    font-size: 12px;
+  }
+
+  .faq-item.active .faq-answer {
+    padding-bottom: 0.9rem;
+  }
+
+  /* 11. Compact Mobile Footer (Clears Sticky Bottom Action Bar) */
+  body.astro-home .site-footer {
+    order: 4;
+    padding: 1.5rem 0 calc(5.25rem + env(safe-area-inset-bottom));
+    background: rgba(5, 8, 20, 0.9);
+    border-top: 1px solid rgba(234, 179, 8, 0.16);
+  }
+
+  body.astro-home .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  body.astro-home .footer-brand .brand-logo {
+    justify-content: center;
+  }
+
+  body.astro-home .footer-brand p {
+    font-size: 11px;
+    margin: 0.6rem auto;
+    max-width: 320px;
+  }
+
+  body.astro-home .footer-col {
+    display: none;
+  }
+
+  body.astro-home .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 1rem;
+    gap: 0.6rem;
+    font-size: 11px;
+  }
+
+  body.astro-home .footer-legal-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  /* Hide Floating Desktop FABs on Mobile */
+  body.astro-home .floating-actions {
+    display: none;
+  }
+
+  /* 12. Sticky Bottom Mobile Action Bar */
+  .mobile-bottom-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 950;
+    background: rgba(5, 8, 20, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(234, 179, 8, 0.25);
+    padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.85);
+  }
+
+  .mobile-bar-btn {
+    flex: 1;
+    padding: 0.65rem 0.5rem;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+
+  .mobile-bar-btn:active {
+    transform: scale(0.96);
+  }
+
+  .mobile-bar-call {
+    background: #0D1326;
+    border: 1px solid rgba(234, 179, 8, 0.25);
+    color: #F1F5F9;
+  }
+
+  .mobile-bar-call svg {
+    color: #FBBF24;
+  }
+
+  .mobile-bar-wa {
+    background: rgba(5, 150, 105, 0.92);
+    color: #fff;
+  }
+
+  .mobile-bar-book {
+    flex: 1.25;
+    background: linear-gradient(135deg, #F59E0B 0%, #EAB308 50%, #CA8A04 100%);
+    box-shadow: 0 8px 24px -4px rgba(234, 179, 8, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    color: #050814;
+    font-weight: 700;
+  }
+
+  /* Legal Pages Mobile Polish */
+  .site-header .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .site-header .btn-primary {
+    padding: 0.42rem 0.75rem !important;
+    font-size: 0.72rem !important;
+  }
+  .legal-content {
+    padding: calc(56px + 1.5rem) 1rem 3rem !important;
+  }
+  .legal-card {
+    padding: 1.5rem 1.25rem;
+  }
+  .legal-card h1 {
+    font-size: 1.65rem;
+  }
+
+  /* Modal Mobile Polish */
   .form-grid {
     grid-template-columns: 1fr;
   }
-  .trust-grid {
-    grid-template-columns: 1fr;
-  }
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-  }
-  .about-floating-badge {
-    right: 8px;
-    bottom: -14px;
-    padding: 0.9rem 1rem;
+  .modal-card {
+    padding: 1.5rem 1.15rem;
   }
 }
 
@@ -1943,4 +3535,19 @@ textarea.form-control {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spiritual-marquee-mobile {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes celestial-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
 }
